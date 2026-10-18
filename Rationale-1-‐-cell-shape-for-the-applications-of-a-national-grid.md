@@ -2,7 +2,7 @@
 
 ## Purpose
 
-A discrete national grid serves very different users: official statistics, cadastre and land registry, remote sensing, postal addressing, health, logistics and data federation among public agencies. Each country joins DGGS-4N by defining a national DGGRS, and the shape of its zones is not neutral with respect to these applications. Each geometry favours some operations and hinders others.
+A discrete national grid serves very different users: official statistics, cadastre and land registry, remote sensing, postal addressing, health, logistics and data federation among public agencies. Each country joins DGGS-4N by defining a national DGGRS, and the shape of its zones is not neutral with respect to these applications. Each geometry favours some operations and hinders others. The applications below are generic to any country; Brazilian institutions are cited only as examples.
 
 This page assesses, application by application, the suitability of three zone shapes: quadrilateral (with a nested binary hierarchy, quadtree-compatible), triangular and hexagonal. The aim is to verify whether imposing the quadrilateral zone is justified by the applications, rather than by preference or tradition.
 
@@ -66,13 +66,13 @@ The relevance weights of each property for each application range from 0 to 3. T
 |---|---|---|---|---|---|
 | Official statistics and disclosure control | P1a, P8 | yes | 0.98 | 0.61 | eliminated |
 | Inter-census comparability | P1a, P8 | yes | 1.00 | 0.68 | eliminated |
-| Addressing and postal codes (CEP) | P3, P1a | yes | 1.00 | 0.77 | eliminated |
+| Addressing and postal codes | P3, P1a | yes | 1.00 | 0.77 | eliminated |
 | Demarcation by inner cover | P7, P1a | yes | 1.00 | 0.67 | eliminated |
 | Cadastral overlap detection | P7, P1a, P3 | yes | 1.00 | 0.70 | eliminated |
 | Data federation | P3, P1a | yes | 1.00 | 0.85 | eliminated |
 | Distributed partitioning | P3, P1a | yes | 1.00 | 0.82 | eliminated |
 | Remote sensing | P2, P1b, P8 | no | 1.00 | 0.43 | 0.37 |
-| Rural Environmental Registry (CAR) and environmental aggregation | P2, P1b, P7 | no | 1.00 | 0.53 | 0.37 |
+| Environmental and rural land registries | P2, P1b, P7 | no | 1.00 | 0.53 | 0.37 |
 | Municipal and sectoral indicators | P1b, P8 | no | 0.90 | 0.56 | 0.67 |
 | Risk triage | P7, P2 | no | 1.00 | 0.44 | 0.30 |
 | Epidemiological surveillance | P4, P6 | no | 0.71 | 0.54 | **0.95** |
@@ -85,7 +85,7 @@ The relevance weights of each property for each application range from 0 to 3. T
 
 **Inter-census comparability.** Zones that are fixed in time, unlike census tracts and municipal boundaries, allow successive censuses to be compared. The comparison depends on exact aggregation across different resolutions.
 
-**Addressing and postal codes (CEP).** This is the most critical application for nesting. A hierarchical postal geocode works only if truncating the geocode is exactly equivalent to moving up one refinement level, that is, if every point of the child zone lies within the parent zone. With approximate nesting, the same address could have two region codes, depending on whether one starts from the full geocode or from the location. For a postal code this is unacceptable, because it creates ambiguity in the delimitation of delivery regions and legal uncertainty about the address.
+**Addressing and postal codes.** This is the most critical application for nesting, whether for a new national postal code or for the reform of an existing one, such as Brazil's CEP. A hierarchical postal geocode works only if truncating the geocode is exactly equivalent to moving up one refinement level, that is, if every point of the child zone lies within the parent zone. With approximate nesting, the same address could have two region codes, depending on whether one starts from the full geocode or from the location. For a postal code this is unacceptable, because it creates ambiguity in the delimitation of delivery regions and legal uncertainty about the address.
 
 **Demarcation by inner cover.** Applied to a boundary polygon, the nested hierarchy produces three disjoint sets: zones certainly inside, undetermined boundary zones, and zones certainly outside. The inner zones form an undisputed core, and any dispute is confined to the boundary fringe. The guarantee depends on two operations that only exact nesting preserves: merging inner child zones into their parent zone without including outside area, and refining a boundary zone without creating gaps or overlaps. On an equal-area projection, the parcel's area is moreover bounded by a guaranteed interval.
 
@@ -93,13 +93,13 @@ The relevance weights of each property for each application range from 0 to 3. T
 
 **Data federation and distributed partitioning.** The zone identifier serves as a common key across cadastres, statistics, environmental data and addressing. Each agency keeps its own database and its own confidentiality, and records are joined through the zone identifier. Prefix partitioning organises storage and institutional responsibility across territorial subdivisions. Both require an unambiguous key and exact partitions.
 
-**Remote sensing, CAR and risk triage.** These depend mainly on raster alignment and on the inner cover of declared polygons. They tolerate approximate hierarchies, but the quadrilateral zone wins by a wide margin on the criteria that matter.
+**Remote sensing, environmental registries and risk triage.** These depend mainly on raster alignment and on the inner cover of declared polygons, as in rural environmental registries such as Brazil's CAR. They tolerate approximate hierarchies, but the quadrilateral zone wins by a wide margin on the criteria that matter.
 
 **Municipal and sectoral indicators.** Health, education, social assistance and urban planning gain indicators that are comparable across municipalities of different sizes and boundaries. Small municipalities benefit most, because they receive a ready-made base.
 
 **Epidemiological surveillance, logistics and emergency services.** These are the applications dominated by neighbourhood: diffusion, movement and service coverage. Here the hexagon wins, thanks to its six equidistant neighbours and its greater compactness.
 
-**Efficient polygon modelling: why the quadtree matters.** Several of the applications above (demarcation by inner cover, cadastral overlap detection, the CAR, risk triage and adaptive aggregation in official statistics) must represent arbitrary polygons, such as parcels, declared areas or confidentiality regions, as sets of zones. The quadtree, or its binary variant, does this efficiently: large zones fill the interior and only the boundary is refined, so the number of zones grows with the perimeter of the polygon rather than with its area (Hunter & Steiglitz, 1979). Stored as a linear quadtree (Gargantini, 1982), a polygon becomes a short sorted list of zone identifiers, and set operations such as union, intersection and overlap reduce to comparisons of prefixes and integer intervals, which ordinary database indexes handle at national scale (Tropf & Herzog, 1981). This capability is not rated as a separate property because it results from the combination of P1a, P3 and P7. Among the shapes compared, only the quadrilateral zone satisfies all three in full.
+**Efficient polygon modelling: why the quadtree matters.** Several of the applications above (demarcation by inner cover, cadastral overlap detection, environmental registries, risk triage and adaptive aggregation in official statistics) must represent arbitrary polygons, such as parcels, declared areas or confidentiality regions, as sets of zones. The quadtree, or its binary variant, does this efficiently: large zones fill the interior and only the boundary is refined, so the number of zones grows with the perimeter of the polygon rather than with its area (Hunter & Steiglitz, 1979). Stored as a linear quadtree (Gargantini, 1982), a polygon becomes a short sorted list of zone identifiers, and set operations such as union, intersection and overlap reduce to comparisons of prefixes and integer intervals, which ordinary database indexes handle at national scale (Tropf & Herzog, 1981). This capability is not rated as a separate property because it results from the combination of P1a, P3 and P7. Among the shapes compared, only the quadrilateral zone satisfies all three in full.
 
 &nbsp; <img width="820" src="https://github.com/user-attachments/assets/7e003a79-327a-4038-94c7-aaacbe9d5c00" />
 
