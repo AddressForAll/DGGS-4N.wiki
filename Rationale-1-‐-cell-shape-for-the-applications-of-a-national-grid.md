@@ -6,7 +6,7 @@ A discrete national grid serves very different users: official statistics, cadas
 
 This page assesses, application by application, the suitability of three zone shapes: quadrilateral (with a nested binary hierarchy, quadtree-compatible), triangular and hexagonal. The aim is to verify whether imposing the quadrilateral zone is justified by the applications, rather than by preference or tradition.
 
-The assessment separates what is objective (the geometric properties of each shape) from what is judgment (how much each application depends on each property). The weights in the second step are an author's baseline, to be submitted to a panel using the Delphi method.
+The assessment separates what is objective (the geometric properties of each shape) from what is judgment (how much each application depends on each property). The weights in the second step are the author's baseline, to be submitted to a panel using the Delphi method.
 
 ## Two-stage method
 
@@ -14,15 +14,15 @@ The comparison is not made by a simple average, because some properties admit no
 
 **Elimination filter.** Applications whose results have legal or accounting effect, or that depend on a unique key, require exact nesting between refinement levels. A geometry that fails this requirement is inadmissible for those applications, whatever its performance on the other criteria.
 
-**Multi-criteria weighting.** For the admissible geometries, the score of each application is the mean of the property grades, weighted by the relevance of each property to that application:
+**Multi-criteria weighting.** For the admissible geometries, the score of each application is the mean of the property ratings, weighted by the relevance of each property to that application:
 
-> score = Σ (weight × grade) / Σ weight
+> score = Σ (weight × rating) / Σ weight
 
-The result ranges from 0 to 1 and can be read as the percentage to which the relevant properties are satisfied.
+The result ranges from 0 to 1 and can be read as the degree, in percent, to which the relevant properties are satisfied.
 
-## Step 1: grade of each shape per property
+## Step 1: rating of each shape per property
 
-Grades range from 0 (not satisfied) to 1 (fully satisfied).
+Ratings range from 0 (not satisfied) to 1 (fully satisfied).
 
 | Property | Type | Quad. | Tri. | Hex. |
 |---|---|---|---|---|
@@ -36,9 +36,9 @@ Grades range from 0 (not satisfied) to 1 (fully satisfied).
 | P7 Interval subpaving | objective | 1 | 0.4 | 0.2 |
 | P8 Compatibility with the cartographic legacy | judgment | 1 | 0.2 | 0.3 |
 
-### Rationale for the grades
+### Rationale for the ratings
 
-**P1a, exact nesting.** Quadrilateral and triangular zones partition exactly into child zones. Under binary refinement, a square splits into two 1:2 rectangles and each rectangle into two squares, so nesting remains exact at every level. No hexagonal aperture partitions a hexagon exactly into smaller hexagons: in H3, for example, the seven child zones cover the parent zone only approximately, with overlaps and gaps along the edges. Aggregates that do nest exactly, such as Gosper islands, have fractal boundaries and are no longer hexagons. The hexagon's grade is therefore zero.
+**P1a, exact nesting.** Quadrilateral and triangular zones partition exactly into child zones. Under binary refinement, a square splits into two 1:2 rectangles and each rectangle into two squares, so nesting remains exact at every level. [No aperture of a hexagonal hierarchy partitions a hexagon exactly into smaller hexagons](https://math.stackexchange.com/a/4829230/70274): in H3, for example, the seven child zones cover the parent zone only approximately, with overlaps and gaps along the edges. Aggregates that do nest exactly, such as Gosper islands, have fractal boundaries and are no longer hexagons. The hexagon's rating is therefore zero. <br/>&nbsp;<img width="640" src="https://github.com/user-attachments/assets/31f55389-aa2b-4a93-bb12-cf1ec67f56fd" />
 
 **P1b, usable approximate hierarchy.** Separated from P1a to acknowledge that the logical hierarchy of a hexagonal index, with compact and uncompact operations, is useful for indexing and for analyses that tolerate small inaccuracies along the edges.
 
@@ -46,17 +46,17 @@ Grades range from 0 (not satisfied) to 1 (fully satisfied).
 
 **P3, prefix geocode.** Bit interleaving along Morton and Hilbert curves produces zone identifiers whose truncation is exactly equivalent to moving up one refinement level. In DGGS-4N, the geocode is the textual form of the zone identifier (zone_id), so this property applies to both. Triangles admit analogous schemes, but with additional orientation rules. Hexagons admit them only over approximate hierarchies.
 
-**P4, uniform neighbourhood.** The hexagon has six equidistant neighbours, all sharing an edge. The square has four edge neighbours and four vertex neighbours, at two different distances. The triangle has three types of neighbourhood.
+**P4, uniform neighbourhood.** The hexagon has six equidistant neighbours, all sharing an edge. The square has four edge neighbours and four vertex neighbours, at two different distances (three for the 1:2 rectangles of odd levels). The triangle has three types of neighbourhood.
 
 **P5, congruent orientation.** Triangular zones alternate between upward and downward orientation, which complicates operations and encoding. Squares and hexagons are all congruent under translation.
 
-**P6, compactness.** Measured by the isoperimetric quotient IPQ = 4πA/P²: hexagon 0.907, square 0.785 and triangle 0.605. The grades are these values normalised to the hexagon.
+**P6, compactness.** Measured by the isoperimetric quotient IPQ = 4πA/P²: hexagon 0.907, square 0.785 and triangle 0.605. The ratings are these values normalised to the hexagon.
 
 **P7, interval subpaving.** Interval arithmetic operates natively on boxes, which are Cartesian products of intervals, that is, quadrilaterals. It is the basis of the guaranteed inner cover of a polygon.
 
 **P8, cartographic legacy.** Map sheets, WMTS tiles and statistical grids (INSPIRE, IBGE) are square or rectangular.
 
-Four grades are strictly objective and should not be put to a vote: P1a, P5, P6 and P7. The others are reasoned judgments, open to revision by the panel.
+Four ratings are strictly objective and should not be put to a vote: P1a, P5, P6 and P7. The others are reasoned judgments, open to revision by the panel.
 
 ## Step 2: relevance of the properties and score per application
 
@@ -85,7 +85,7 @@ The relevance weights of each property for each application range from 0 to 3. T
 
 **Inter-census comparability.** Zones that are fixed in time, unlike census tracts and municipal boundaries, allow successive censuses to be compared. The comparison depends on exact aggregation across different resolutions.
 
-**Addressing and postal codes (CEP).** This is the most critical application for nesting. A hierarchical postal geocode works only if truncating the geocode is exactly equivalent to moving up one refinement level, that is, if every point of the child zone lies within the parent zone. With approximate nesting, the same address could have two region codes, depending on whether one starts from the full code or from the location. For a postal code this is unacceptable, because it creates ambiguity in the delimitation of delivery regions and legal uncertainty about the address.
+**Addressing and postal codes (CEP).** This is the most critical application for nesting. A hierarchical postal geocode works only if truncating the geocode is exactly equivalent to moving up one refinement level, that is, if every point of the child zone lies within the parent zone. With approximate nesting, the same address could have two region codes, depending on whether one starts from the full geocode or from the location. For a postal code this is unacceptable, because it creates ambiguity in the delimitation of delivery regions and legal uncertainty about the address.
 
 **Demarcation by inner cover.** Applied to a boundary polygon, the nested hierarchy produces three disjoint sets: zones certainly inside, undetermined boundary zones, and zones certainly outside. The inner zones form an undisputed core, and any dispute is confined to the boundary fringe. The guarantee depends on two operations that only exact nesting preserves: merging inner child zones into their parent zone without including outside area, and refining a boundary zone without creating gaps or overlaps. On an equal-area projection, the parcel's area is moreover bounded by a guaranteed interval.
 
@@ -98,6 +98,12 @@ The relevance weights of each property for each application range from 0 to 3. T
 **Municipal and sectoral indicators.** Health, education, social assistance and urban planning gain indicators that are comparable across municipalities of different sizes and boundaries. Small municipalities benefit most, because they receive a ready-made base.
 
 **Epidemiological surveillance, logistics and emergency services.** These are the applications dominated by neighbourhood: diffusion, movement and service coverage. Here the hexagon wins, thanks to its six equidistant neighbours and its greater compactness.
+
+**Efficient polygon modelling: why the quadtree matters.** Several of the applications above (demarcation by inner cover, cadastral overlap detection, the CAR, risk triage and adaptive aggregation in official statistics) must represent arbitrary polygons, such as parcels, declared areas or confidentiality regions, as sets of zones. The quadtree, or its binary variant, does this efficiently: large zones fill the interior and only the boundary is refined, so the number of zones grows with the perimeter of the polygon rather than with its area (Hunter & Steiglitz, 1979). Stored as a linear quadtree (Gargantini, 1982), a polygon becomes a short sorted list of zone identifiers, and set operations such as union, intersection and overlap reduce to comparisons of prefixes and integer intervals, which ordinary database indexes handle at national scale (Tropf & Herzog, 1981). This capability is not rated as a separate property because it results from the combination of P1a, P3 and P7. Among the shapes compared, only the quadrilateral zone satisfies all three in full.
+
+&nbsp; <img width="820" src="https://github.com/user-attachments/assets/7e003a79-327a-4038-94c7-aaacbe9d5c00" />
+
+**Why the inner cover carries the lowest uncertainty.** The guarantee rests on established mathematical theory. In interval analysis, set inversion by subpavings brackets any set X between an inner and an outer subpaving, X⁻ ⊆ X ⊆ X⁺, with the inclusion certified rather than estimated (Jaulin & Walter, 1993; Jaulin et al., 2001). The inner subpaving X⁻ corresponds to the lower approximation of rough set theory (Pawlak, 1982) and to the certain core, the "yolk", of regions with indeterminate boundaries (Cohn & Gotts, 1996). The positional error of a surveyed boundary is modelled as a band of width ε around the line (Perkal, 1956). If the inner cover is tested against the parcel polygon eroded by ε, every inner zone lies inside the parcel for any position of the boundary within that band, so membership uncertainty inside X⁻ is zero. All uncertainty is confined to the fringe X⁺ \ X⁻, whose area is approximately bounded by 2P(ε + d), where P is the perimeter of the parcel and d the diagonal of the finest zones. On an equal-area projection, the parcel's area is moreover bounded by the exact areas of X⁻ and X⁺. Relative uncertainty therefore decreases as parcels grow and zones get finer, and the quadtree reaches the required fineness by refining only the fringe. This is why an inner-cover option matters for land demarcation: the inner cover can be registered as an undisputed core even from a coarse survey, while costly precision surveying and legal analysis are reserved for the fringe, where disputes actually arise.
 
 ## Consolidated result
 
@@ -123,7 +129,7 @@ Without the elimination filter, the hexagon reaches 44% in total, less than half
 
 ## Limits of the assessment and Delphi validation
 
-The main weakness is circularity: the criteria and weights were chosen by the author of the proposal, and several criteria naturally favour the square. The weights of step 2 should therefore be treated as a hypothesis.
+The main weakness is circularity: the criteria and weights were chosen by the author of the proposal, and several criteria naturally favour the quadrilateral. The weights of step 2 should therefore be treated as a hypothesis.
 
 The planned validation has four components:
 
@@ -132,7 +138,7 @@ The planned validation has four components:
 - weight the applications by the institutional size of their users;
 - check, by simulation, how far the ranking of the geometries withstands variations in the weights.
 
-In the baseline, random perturbations of ±1 and ±2 applied to all nonzero weights kept the ranking quadrilateral > triangle > hexagon in every simulation. This test, however, does not alter the filter, the grades, or the properties relevant to each application, which are precisely what the Delphi rounds should challenge.
+In the baseline, random perturbations of ±1 and ±2 applied to all nonzero weights kept the ranking quadrilateral > triangle > hexagon in every simulation. This test, however, does not alter the filter, the ratings, or the properties relevant to each application, which are precisely what the Delphi rounds should challenge.
 
 The quadrilateral advantage is likely to hold as long as P1a, P2 and P7 carry relevant weight. These are the most objective criteria in the assessment.
 
@@ -144,3 +150,10 @@ The quadrilateral advantage is likely to hold as long as P1a, P2 and P7 carry re
 - ISO 19170-1:2021. Discrete Global Grid Systems — Part 1.
 - OGC 21-038r1. OGC API – Discrete Global Grid Systems, Part 1: Core.
 - IBGE. Grade Estatística (Statistical Grid).
+- Gargantini, I. (1982). An effective way to represent quadtrees. Communications of the ACM, 25(12), 905–910.
+- Hunter, G. M.; Steiglitz, K. (1979). Operations on images using quad trees. IEEE Transactions on Pattern Analysis and Machine Intelligence, 1(2), 145–153.
+- Tropf, H.; Herzog, H. (1981). Multidimensional range search in dynamically balanced trees. Angewandte Informatik, 2/1981, 71–77.
+- Cohn, A. G.; Gotts, N. M. (1996). The ‘egg-yolk’ representation of regions with indeterminate boundaries. In Burrough, P. A.; Frank, A. U. (eds.), Geographic Objects with Indeterminate Boundaries. Taylor & Francis, 171–187.
+- Jaulin, L.; Walter, É. (1993). Set inversion via interval analysis for nonlinear bounded-error estimation. Automatica, 29(4), 1053–1064.
+- Pawlak, Z. (1982). Rough sets. International Journal of Computer and Information Sciences, 11(5), 341–356.
+- Perkal, J. (1956). On epsilon length. Bulletin de l’Académie Polonaise des Sciences, Cl. III, 4, 399–403.
