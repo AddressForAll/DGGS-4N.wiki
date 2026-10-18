@@ -38,7 +38,7 @@ Ratings range from 0 (not satisfied) to 1 (fully satisfied).
 
 ### Rationale for the ratings
 
-**P1a, exact nesting.** Quadrilateral and triangular zones partition exactly into child zones. Under binary refinement, a square splits into two 1:2 rectangles and each rectangle into two squares, so nesting remains exact at every level. [No aperture of a hexagonal hierarchy partitions a hexagon exactly into smaller hexagons](https://math.stackexchange.com/a/4829230/70274): in H3, for example, the seven child zones cover the parent zone only approximately, with overlaps and gaps along the edges. Aggregates that do nest exactly, such as Gosper islands, have fractal boundaries and are no longer hexagons. The hexagon's rating is therefore zero. <br/>&nbsp;<img width="640" src="https://github.com/user-attachments/assets/31f55389-aa2b-4a93-bb12-cf1ec67f56fd" />
+**P1a, exact nesting.** Quadrilateral and triangular zones partition exactly into child zones. Under binary refinement, a square splits into two 1:2 rectangles and each rectangle into two squares, so nesting remains exact at every level. [No aperture of a hexagonal hierarchy partitions a hexagon exactly into smaller hexagons](https://math.stackexchange.com/a/4829230/70274): in H3, for example, the seven child zones cover the parent zone only approximately, with overlaps and gaps along the edges. Aggregates that do nest exactly, such as Gosper islands, have fractal boundaries and are no longer hexagons. The hexagon's rating is therefore zero. <br/>&nbsp; <img width="840" src="https://github.com/user-attachments/assets/225e44a2-f38d-404a-9a08-2cd49fdf5e4b" />
 
 **P1b, usable approximate hierarchy.** Separated from P1a to acknowledge that the logical hierarchy of a hexagonal index, with compact and uncompact operations, is useful for indexing and for analyses that tolerate small inaccuracies along the edges.
 
@@ -81,29 +81,54 @@ The relevance weights of each property for each application range from 0 to 3. T
 
 ### The applications and the role of zone shape
 
-**Official statistics and disclosure control.** Gridded dissemination requires aggregating zones until the minimum number of units that protects statistical confidentiality is reached. The nested hierarchy does this adaptively, with fine zones in dense areas and aggregated zones in sparse ones, and the sums are exact only if nesting is exact.
+**Official statistics and disclosure control.** Gridded dissemination requires aggregating zones until the minimum number of units that protects statistical confidentiality is reached. The nested hierarchy does this adaptively, with fine zones in dense areas and aggregated zones in sparse ones, and the sums are exact only if nesting is exact. This is established practice: the 2021 EU census was disseminated on the 1 km² Grid_ETRS89-LAEA grid, with confidential values suppressed (Commission Implementing Regulation (EU) 2018/1799), and national offices such as INSEE (200 m), Statistics Netherlands (100 m and 500 m) and IBGE (200 m in urban areas, 1 km in rural areas) publish grid statistics.
 
-**Inter-census comparability.** Zones that are fixed in time, unlike census tracts and municipal boundaries, allow successive censuses to be compared. The comparison depends on exact aggregation across different resolutions.
+**Inter-census comparability.** Zones that are fixed in time, unlike census tracts and municipal boundaries, allow successive censuses to be compared. The comparison depends on exact aggregation across different resolutions. Statistics Japan and IBGE justify their statistical grids precisely by this stability against changes in municipal and enumeration boundaries.
 
-**Addressing and postal codes.** This is the most critical application for nesting, whether for a new national postal code or for the reform of an existing one, such as Brazil's CEP. A hierarchical postal geocode works only if truncating the geocode is exactly equivalent to moving up one refinement level, that is, if every point of the child zone lies within the parent zone. With approximate nesting, the same address could have two region codes, depending on whether one starts from the full geocode or from the location. For a postal code this is unacceptable, because it creates ambiguity in the delimitation of delivery regions and legal uncertainty about the address.
+**Addressing and postal codes.** This is the most critical application for nesting, whether for a new national postal code or for the reform of an existing one, such as Brazil's CEP. A hierarchical postal geocode works only if truncating the geocode is exactly equivalent to moving up one refinement level, that is, if every point of the child zone lies within the parent zone. With approximate nesting, the same address could have two region codes, depending on whether one starts from the full geocode or from the location. For a postal code this is unacceptable, because it creates ambiguity in the delimitation of delivery regions and legal uncertainty about the address. Postal administrations are already adopting grid geocodes: India's DIGIPIN, developed by India Post, is an open national grid geocode with a resolution of about 4 m.
 
 **Demarcation by inner cover.** Applied to a boundary polygon, the nested hierarchy produces three disjoint sets: zones certainly inside, undetermined boundary zones, and zones certainly outside. The inner zones form an undisputed core, and any dispute is confined to the boundary fringe. The guarantee depends on two operations that only exact nesting preserves: merging inner child zones into their parent zone without including outside area, and refining a boundary zone without creating gaps or overlaps. On an equal-area projection, the parcel's area is moreover bounded by a guaranteed interval.
 
-**Cadastral overlap detection.** Inner covers of distinct parcels cannot overlap. Any intersection indicates an inconsistency in titles or surveys, detectable at national scale by simple comparison of zone identifiers.
+**Cadastral overlap detection.** Inner covers of distinct parcels cannot overlap. Any intersection indicates an inconsistency in titles or surveys, detectable at national scale by simple comparison of zone identifiers. No national cadastre yet applies this method or demarcation by inner cover; both are proposed here as extensions of the grid to land administration.
 
-**Data federation and distributed partitioning.** The zone identifier serves as a common key across cadastres, statistics, environmental data and addressing. Each agency keeps its own database and its own confidentiality, and records are joined through the zone identifier. Prefix partitioning organises storage and institutional responsibility across territorial subdivisions. Both require an unambiguous key and exact partitions.
+**Data federation and distributed partitioning.** The zone identifier serves as a common key across cadastres, statistics, environmental data and addressing. Each agency keeps its own database and its own confidentiality, and records are joined through the zone identifier. Prefix partitioning organises storage and institutional responsibility across territorial subdivisions. Both require an unambiguous key and exact partitions. This is Principle 2 of the UN Global Statistical Geospatial Framework, under which every statistical unit record should be linked to a geocode; its Principle 3 recognises grids as a common geography for dissemination.
 
-**Remote sensing, environmental registries and risk triage.** These depend mainly on raster alignment and on the inner cover of declared polygons, as in rural environmental registries such as Brazil's CAR. They tolerate approximate hierarchies, but the quadrilateral zone wins by a wide margin on the criteria that matter.
+**Remote sensing, environmental registries and risk triage.** These depend mainly on raster alignment and on the inner cover of declared polygons, as in rural environmental registries such as Brazil's CAR. They tolerate approximate hierarchies, but the quadrilateral zone wins by a wide margin on the criteria that matter. The U.S. Landsat Analysis Ready Data, for example, are tiled on an Albers equal-area grid of 5,000 × 5,000 pixels of 30 m (USGS, 2018).
 
-**Municipal and sectoral indicators.** Health, education, social assistance and urban planning gain indicators that are comparable across municipalities of different sizes and boundaries. Small municipalities benefit most, because they receive a ready-made base.
+**Municipal and sectoral indicators.** Health, education, social assistance and urban planning gain indicators that are comparable across municipalities of different sizes and boundaries. Small municipalities benefit most, because they receive a ready-made base. Japan's Grid Square Statistics, refined down to 500 m and 250 m by successive 2×2 subdivisions, are used by government for city planning, regional development and disaster prevention.
 
-**Epidemiological surveillance, logistics and emergency services.** These are the applications dominated by neighbourhood: diffusion, movement and service coverage. Here the hexagon wins, thanks to its six equidistant neighbours and its greater compactness.
+**Epidemiological surveillance, logistics and emergency services.** These are the applications dominated by neighbourhood: diffusion, movement and service coverage. Here the hexagon wins, thanks to its six equidistant neighbours and its greater compactness. Gridded population data supported the vaccination microplanning of Nigeria's National Primary Health Care Development Agency in the polio eradication campaign (GRID3).
 
 **Efficient polygon modelling: why the quadtree matters.** Several of the applications above (demarcation by inner cover, cadastral overlap detection, environmental registries, risk triage and adaptive aggregation in official statistics) must represent arbitrary polygons, such as parcels, declared areas or confidentiality regions, as sets of zones. The quadtree, or its binary variant, does this efficiently: large zones fill the interior and only the boundary is refined, so the number of zones grows with the perimeter of the polygon rather than with its area (Hunter & Steiglitz, 1979). Stored as a linear quadtree (Gargantini, 1982), a polygon becomes a short sorted list of zone identifiers, and set operations such as union, intersection and overlap reduce to comparisons of prefixes and integer intervals, which ordinary database indexes handle at national scale (Tropf & Herzog, 1981). This capability is not rated as a separate property because it results from the combination of P1a, P3 and P7. Among the shapes compared, only the quadrilateral zone satisfies all three in full.
 
 &nbsp; <img width="820" src="https://github.com/user-attachments/assets/7e003a79-327a-4038-94c7-aaacbe9d5c00" />
 
 **Why the inner cover carries the lowest uncertainty.** The guarantee rests on established mathematical theory. In interval analysis, set inversion by subpavings brackets any set X between an inner and an outer subpaving, X⁻ ⊆ X ⊆ X⁺, with the inclusion certified rather than estimated (Jaulin & Walter, 1993; Jaulin et al., 2001). The inner subpaving X⁻ corresponds to the lower approximation of rough set theory (Pawlak, 1982) and to the certain core, the "yolk", of regions with indeterminate boundaries (Cohn & Gotts, 1996). The positional error of a surveyed boundary is modelled as a band of width ε around the line (Perkal, 1956). If the inner cover is tested against the parcel polygon eroded by ε, every inner zone lies inside the parcel for any position of the boundary within that band, so membership uncertainty inside X⁻ is zero. All uncertainty is confined to the fringe X⁺ \ X⁻, whose area is approximately bounded by 2P(ε + d), where P is the perimeter of the parcel and d the diagonal of the finest zones. On an equal-area projection, the parcel's area is moreover bounded by the exact areas of X⁻ and X⁺. Relative uncertainty therefore decreases as parcels grow and zones get finer, and the quadtree reaches the required fineness by refining only the fringe. This is why an inner-cover option matters for land demarcation: the inner cover can be registered as an undisputed core even from a coarse survey, while costly precision surveying and legal analysis are reserved for the fringe, where disputes actually arise.
+
+### Note on applications
+
+DGGS databases can leverage economies of scale in online usage, as well as efficiency in data partitioning and federation.
+
+An example of the gain in scale that partitioning space into discrete units provides comes from video games. Minecraft organises its world into blocks, a quantised model of reality similar to that of DGGS modelling, and sends each player only the blocks near them. In 2011, when match-based games typically supported up to 64 simultaneous players, a single Minecraft world brought together 2,622 players, a record registered by Guinness World Records. Other factors contributed, such as the game’s simplified physics, but it is the partitioning of space that makes it possible to distribute the load.
+
+The same principle applies to distributed DGGS databases. Because zones are identified by integers, spatial inferences reduce to simple and fast operations on those numbers, such as comparing prefixes and intervals. Each query touches only the relevant zones, and problems are solved without gathering all the data on the network onto each user’s computer.
+
+Beyond the gain in scale, there is an argument of institutional fit. Francisco et al. (2020) argue that public-sector engagement with geospatial technologies should follow an “à la carte” approach, balancing technology, governance and the maturity of both government and community. Applied to municipal geoprocessing standards, including land demarcation and the formalisation of georeferenced addresses, this principle favours DGGS technologies (grid-based geocodes, inner-cover quadtrees, etc.). Although less precise than vector representations, they suit three scenarios: users with low technological maturity, applications that require less precision, and pre-processing in distributed high-precision applications, where the grid serves as an index and filter before vector computation.
+
+## Open data and simpler data management
+
+The Global Open Data Index, a civil-society audit of government open data run by Open Knowledge (conducted annually from 2013 to 2017), assessed key national datasets in 94 places in its last edition; only 11% of the entries were fully open. The geographic datasets most relevant to a national grid ranked low: locations, that is, postcodes with their coordinates, averaged 16% openness, and land ownership 8%, the lowest of the fifteen datasets. Administrative boundaries reached 45% and national statistics, the best ranked, 72%.
+
+The Index rests on two assumptions that a national grid directly serves. The national government is responsible for the open publication of key datasets even when a third party holds them, as postal operators often hold postcode data. And the national government is expected to consolidate data from sub-national governments into a single dataset.
+
+| Index dataset | Avg. openness | Contribution of the grid |
+|---|---|---|
+| Land ownership | 8% | Parcel geometry can be published as inner and outer zone covers, with guaranteed area intervals, separately from the owners' personal data, which remain under privacy rules. |
+| Locations | 16% | When the geocode is computed from coordinates by an open algorithm, the code is the location. The postcode-to-coordinate table becomes derivable, free and openly licensed by construction, with no dependence on a proprietary database. |
+| Administrative boundaries | 45% | Boundaries can be published as zone covers in one uniform format, and boundary changes no longer break historical series. |
+| National statistics | 72% | Gridded dissemination with suppression of small counts opens data that would be disclosive at address level. |
+
+More generally, the grid simplifies the collection and management of national data. A location is recorded once, as a zone identifier at the finest level, and every coarser aggregation follows by truncation, without re-geocoding. Municipal and sectoral datasets keyed by zone identifiers can be consolidated nationally without first harmonising their boundaries, which is precisely the consolidated dataset the Index expects of national governments.
 
 ## Consolidated result
 
@@ -144,16 +169,29 @@ The quadrilateral advantage is likely to hold as long as P1a, P2 and P7 carry re
 
 ## References
 
+- Cohn, A. G.; Gotts, N. M. (1996). The 'egg-yolk' representation of regions with indeterminate boundaries. In: Burrough, P. A.; Frank, A. U. (eds.), *Geographic Objects with Indeterminate Boundaries*. Taylor & Francis, pp. 171–187.
+- European Commission (2018). Commission Implementing Regulation (EU) 2018/1799 of 21 November 2018 on the establishment of a temporary direct statistical action for the dissemination of selected topics of the 2021 population and housing census geocoded to a 1 km² grid.
+- Francisco, E. R. et al. (2020). Towards an "à la carte" approach to public-sector engagement: balancing technology, governance, and maturity. In: *Proceedings of the 2nd Brazilian Symposium on Spatial Data Infrastructure (SBIDE)*. INDE, pp. 158–159. https://web.archive.org/web/20220722021706/https://www.inde.gov.br/images/inde/ANAIS_2SBIDE.pdf
+- Gargantini, I. (1982). An effective way to represent quadtrees. *Communications of the ACM*, 25(12), 905–910.
+- GRID3 (n.d.). Using geospatial data techniques to fight disease and improve population estimates. Royal Geographical Society. https://www.rgs.org/about-us/what-is-geography/impact-of-geography/grid3-using-geospatial-data-techniques-to-fight-disease-and-improve-population-estimates/
+- Hunter, G. M.; Steiglitz, K. (1979). Operations on images using quad trees. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 1(2), 145–153.
+- IBGE (n.d.). Grade Estatística (Statistical Grid).
+- IBGE (2016). Grade Estatística permite obter dados do Censo 2010 para diversos recortes espaciais. Agência IBGE Notícias.
+- India Post (n.d.). DIGIPIN. https://github.com/INDIAPOST-gov/digipin
+- ISO (2021). ISO 19170-1:2021. Discrete Global Grid Systems — Part 1.
 - Jaulin, L.; Kieffer, M.; Didrit, O.; Walter, É. (2001). *Applied Interval Analysis*. Springer.
+- Jaulin, L.; Walter, É. (1993). Set inversion via interval analysis for nonlinear bounded-error estimation. *Automatica*, 29(4), 1053–1064.
 - Linstone, H. A.; Turoff, M. (eds.) (1975). *The Delphi Method: Techniques and Applications*. Addison-Wesley.
+- Open Geospatial Consortium (n.d.). OGC 21-038r1. OGC API – Discrete Global Grid Systems, Part 1: Core.
+- Open Knowledge International (2015). Global Open Data Index: Methodology. https://index.okfn.org/methodology/
+- Open Knowledge International (2017). Global Open Data Index: Dataset overview (2016 edition). https://index.okfn.org/dataset/ (archived project).
+- Pawlak, Z. (1982). Rough sets. *International Journal of Computer and Information Sciences*, 11(5), 341–356.
+- Perkal, J. (1956). On epsilon length. *Bulletin de l'Académie Polonaise des Sciences*, Cl. III, 4, 399–403.
 - Sahr, K.; White, D.; Kimerling, A. J. (2003). Geodesic discrete global grid systems. *Cartography and Geographic Information Science*, 30(2), 121–134.
-- ISO 19170-1:2021. Discrete Global Grid Systems — Part 1.
-- OGC 21-038r1. OGC API – Discrete Global Grid Systems, Part 1: Core.
-- IBGE. Grade Estatística (Statistical Grid).
-- Gargantini, I. (1982). An effective way to represent quadtrees. Communications of the ACM, 25(12), 905–910.
-- Hunter, G. M.; Steiglitz, K. (1979). Operations on images using quad trees. IEEE Transactions on Pattern Analysis and Machine Intelligence, 1(2), 145–153.
-- Tropf, H.; Herzog, H. (1981). Multidimensional range search in dynamically balanced trees. Angewandte Informatik, 2/1981, 71–77.
-- Cohn, A. G.; Gotts, N. M. (1996). The ‘egg-yolk’ representation of regions with indeterminate boundaries. In Burrough, P. A.; Frank, A. U. (eds.), Geographic Objects with Indeterminate Boundaries. Taylor & Francis, 171–187.
-- Jaulin, L.; Walter, É. (1993). Set inversion via interval analysis for nonlinear bounded-error estimation. Automatica, 29(4), 1053–1064.
-- Pawlak, Z. (1982). Rough sets. International Journal of Computer and Information Sciences, 11(5), 341–356.
-- Perkal, J. (1956). On epsilon length. Bulletin de l’Académie Polonaise des Sciences, Cl. III, 4, 399–403.
+- Statistics Bureau of Japan (n.d.). Grid Square Statistics: Main Feature; Method of Demarcation. https://www.stat.go.jp/english/data/mesh/index.html
+- Statistics Netherlands (CBS) (n.d.). Vierkantstatistieken (square statistics), 100 m and 500 m. https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/ruimtelijke-statistieken/vierkanten
+- Tropf, H.; Herzog, H. (1981). Multidimensional range search in dynamically balanced trees. *Angewandte Informatik*, 2/1981, 71–77.
+- UN-GGIM (n.d.). Global Statistical Geospatial Framework, Principles 2 and 3.
+- USGS (2018). U.S. Landsat Analysis Ready Data. Fact Sheet 2018–3053. https://pubs.usgs.gov/fs/2018/3053/fs20183053.pdf
+- World Bank Group (2021). *Global Productivity: Trends, Drivers, and Policies*. https://documents1.worldbank.org/curated/en/834231623049152769/pdf/Global-Productivity-Trends-Drivers-and-Policies.pdf
+- World Wide Web Foundation (2016). *Open Data Barometer: Global Report*, 3rd edition. https://opendatabarometer.org/doc/3rdEdition/ODB-3rdEdition-GlobalReport.pdf
