@@ -1,0 +1,146 @@
+&nbsp; *Comparison of quadrilateral, triangular and hexagonal zones in the DGGS-4N proposal*
+
+## Purpose
+
+A discrete national grid serves very different users: official statistics, cadastre and land registry, remote sensing, postal addressing, health, logistics and data federation among public agencies. Each country joins DGGS-4N by defining a national DGGRS, and the shape of its zones is not neutral with respect to these applications. Each geometry favours some operations and hinders others.
+
+This page assesses, application by application, the suitability of three zone shapes: quadrilateral (with a nested binary hierarchy, quadtree-compatible), triangular and hexagonal. The aim is to verify whether imposing the quadrilateral zone is justified by the applications, rather than by preference or tradition.
+
+The assessment separates what is objective (the geometric properties of each shape) from what is judgment (how much each application depends on each property). The weights in the second step are an author's baseline, to be submitted to a panel using the Delphi method.
+
+## Two-stage method
+
+The comparison is not made by a simple average, because some properties admit no compensation. The method therefore has two stages.
+
+**Elimination filter.** Applications whose results have legal or accounting effect, or that depend on a unique key, require exact nesting between refinement levels. A geometry that fails this requirement is inadmissible for those applications, whatever its performance on the other criteria.
+
+**Multi-criteria weighting.** For the admissible geometries, the score of each application is the mean of the property grades, weighted by the relevance of each property to that application:
+
+> score = Σ (weight × grade) / Σ weight
+
+The result ranges from 0 to 1 and can be read as the percentage to which the relevant properties are satisfied.
+
+## Step 1: grade of each shape per property
+
+Grades range from 0 (not satisfied) to 1 (fully satisfied).
+
+| Property | Type | Quad. | Tri. | Hex. |
+|---|---|---|---|---|
+| P1a Exact nesting between refinement levels | objective | 1 | 1 | 0 |
+| P1b Usable approximate hierarchy | judgment | 1 | 1 | 0.7 |
+| P2 Raster alignment | judgment | 1 | 0.2 | 0.2 |
+| P3 Prefix geocode / space-filling curve | judgment | 1 | 0.7 | 0.5 |
+| P4 Uniform neighbourhood | judgment | 0.5 | 0.3 | 1 |
+| P5 Congruent zone orientation | objective | 1 | 0.5 | 1 |
+| P6 Compactness (normalised IPQ) | objective | 0.87 | 0.67 | 1 |
+| P7 Interval subpaving | objective | 1 | 0.4 | 0.2 |
+| P8 Compatibility with the cartographic legacy | judgment | 1 | 0.2 | 0.3 |
+
+### Rationale for the grades
+
+**P1a, exact nesting.** Quadrilateral and triangular zones partition exactly into child zones. Under binary refinement, a square splits into two 1:2 rectangles and each rectangle into two squares, so nesting remains exact at every level. No hexagonal aperture partitions a hexagon exactly into smaller hexagons: in H3, for example, the seven child zones cover the parent zone only approximately, with overlaps and gaps along the edges. Aggregates that do nest exactly, such as Gosper islands, have fractal boundaries and are no longer hexagons. The hexagon's grade is therefore zero.
+
+**P1b, usable approximate hierarchy.** Separated from P1a to acknowledge that the logical hierarchy of a hexagonal index, with compact and uncompact operations, is useful for indexing and for analyses that tolerate small inaccuracies along the edges.
+
+**P2, raster alignment.** Remote-sensing pixels and tiles are square. Only the quadrilateral zone receives them without resampling.
+
+**P3, prefix geocode.** Bit interleaving along Morton and Hilbert curves produces zone identifiers whose truncation is exactly equivalent to moving up one refinement level. In DGGS-4N, the geocode is the textual form of the zone identifier (zone_id), so this property applies to both. Triangles admit analogous schemes, but with additional orientation rules. Hexagons admit them only over approximate hierarchies.
+
+**P4, uniform neighbourhood.** The hexagon has six equidistant neighbours, all sharing an edge. The square has four edge neighbours and four vertex neighbours, at two different distances. The triangle has three types of neighbourhood.
+
+**P5, congruent orientation.** Triangular zones alternate between upward and downward orientation, which complicates operations and encoding. Squares and hexagons are all congruent under translation.
+
+**P6, compactness.** Measured by the isoperimetric quotient IPQ = 4πA/P²: hexagon 0.907, square 0.785 and triangle 0.605. The grades are these values normalised to the hexagon.
+
+**P7, interval subpaving.** Interval arithmetic operates natively on boxes, which are Cartesian products of intervals, that is, quadrilaterals. It is the basis of the guaranteed inner cover of a polygon.
+
+**P8, cartographic legacy.** Map sheets, WMTS tiles and statistical grids (INSPIRE, IBGE) are square or rectangular.
+
+Four grades are strictly objective and should not be put to a vote: P1a, P5, P6 and P7. The others are reasoned judgments, open to revision by the panel.
+
+## Step 2: relevance of the properties and score per application
+
+The relevance weights of each property for each application range from 0 to 3. The table below shows the decisive properties of each application, whether it requires exact nesting, and the resulting score of each shape.
+
+| Application | Decisive properties | Requires P1a? | Quad. | Tri. | Hex. |
+|---|---|---|---|---|---|
+| Official statistics and disclosure control | P1a, P8 | yes | 0.98 | 0.61 | eliminated |
+| Inter-census comparability | P1a, P8 | yes | 1.00 | 0.68 | eliminated |
+| Addressing and postal codes (CEP) | P3, P1a | yes | 1.00 | 0.77 | eliminated |
+| Demarcation by inner cover | P7, P1a | yes | 1.00 | 0.67 | eliminated |
+| Cadastral overlap detection | P7, P1a, P3 | yes | 1.00 | 0.70 | eliminated |
+| Data federation | P3, P1a | yes | 1.00 | 0.85 | eliminated |
+| Distributed partitioning | P3, P1a | yes | 1.00 | 0.82 | eliminated |
+| Remote sensing | P2, P1b, P8 | no | 1.00 | 0.43 | 0.37 |
+| Rural Environmental Registry (CAR) and environmental aggregation | P2, P1b, P7 | no | 1.00 | 0.53 | 0.37 |
+| Municipal and sectoral indicators | P1b, P8 | no | 0.90 | 0.56 | 0.67 |
+| Risk triage | P7, P2 | no | 1.00 | 0.44 | 0.30 |
+| Epidemiological surveillance | P4, P6 | no | 0.71 | 0.54 | **0.95** |
+| Logistics and mobility | P4, P6 | no | 0.71 | 0.49 | **0.92** |
+| Emergency services | P3, P4 | no | 0.77 | 0.53 | **0.80** |
+
+### The applications and the role of zone shape
+
+**Official statistics and disclosure control.** Gridded dissemination requires aggregating zones until the minimum number of units that protects statistical confidentiality is reached. The nested hierarchy does this adaptively, with fine zones in dense areas and aggregated zones in sparse ones, and the sums are exact only if nesting is exact.
+
+**Inter-census comparability.** Zones that are fixed in time, unlike census tracts and municipal boundaries, allow successive censuses to be compared. The comparison depends on exact aggregation across different resolutions.
+
+**Addressing and postal codes (CEP).** This is the most critical application for nesting. A hierarchical postal geocode works only if truncating the geocode is exactly equivalent to moving up one refinement level, that is, if every point of the child zone lies within the parent zone. With approximate nesting, the same address could have two region codes, depending on whether one starts from the full code or from the location. For a postal code this is unacceptable, because it creates ambiguity in the delimitation of delivery regions and legal uncertainty about the address.
+
+**Demarcation by inner cover.** Applied to a boundary polygon, the nested hierarchy produces three disjoint sets: zones certainly inside, undetermined boundary zones, and zones certainly outside. The inner zones form an undisputed core, and any dispute is confined to the boundary fringe. The guarantee depends on two operations that only exact nesting preserves: merging inner child zones into their parent zone without including outside area, and refining a boundary zone without creating gaps or overlaps. On an equal-area projection, the parcel's area is moreover bounded by a guaranteed interval.
+
+**Cadastral overlap detection.** Inner covers of distinct parcels cannot overlap. Any intersection indicates an inconsistency in titles or surveys, detectable at national scale by simple comparison of zone identifiers.
+
+**Data federation and distributed partitioning.** The zone identifier serves as a common key across cadastres, statistics, environmental data and addressing. Each agency keeps its own database and its own confidentiality, and records are joined through the zone identifier. Prefix partitioning organises storage and institutional responsibility across territorial subdivisions. Both require an unambiguous key and exact partitions.
+
+**Remote sensing, CAR and risk triage.** These depend mainly on raster alignment and on the inner cover of declared polygons. They tolerate approximate hierarchies, but the quadrilateral zone wins by a wide margin on the criteria that matter.
+
+**Municipal and sectoral indicators.** Health, education, social assistance and urban planning gain indicators that are comparable across municipalities of different sizes and boundaries. Small municipalities benefit most, because they receive a ready-made base.
+
+**Epidemiological surveillance, logistics and emergency services.** These are the applications dominated by neighbourhood: diffusion, movement and service coverage. Here the hexagon wins, thanks to its six equidistant neighbours and its greater compactness.
+
+## Consolidated result
+
+| Group | Quad. | Tri. | Hex. |
+|---|---|---|---|
+| YES, requires exact nesting (7 applications) | **100%** | 73% | eliminated (26% without filter) |
+| NO, no such requirement (7 applications) | **87%** | 50% | 62% |
+| Total (14 applications) | **93%** | 62% | 31% (44% without filter) |
+
+Each percentage is the mean degree to which the properties relevant to the group are satisfied. In the filtered total, the eliminated hexagon counts as zero in the YES group applications.
+
+## Reading the results
+
+The hexagon is eliminated in seven of the fourteen applications. These are precisely the institutional core of a national grid: official statistics, cadastre, addressing and data federation. In them, the choice of the quadrilateral is not a matter of degree but of admissibility.
+
+In the remaining seven applications, where the hexagon competes freely, the quadrilateral still has the highest mean (87% against 62%). The hexagon wins in three applications dominated by neighbourhood, but by small margins (0.03 to 0.24). Where it loses, it loses by large margins (0.23 to 0.70).
+
+There is an asymmetry that strengthens the argument. A quadrilateral grid serves neighbourhood analyses reasonably well, through eight-zone neighbourhoods or aggregation. A hexagonal grid, by contrast, cannot recover exact nesting or a guaranteed inner cover.
+
+The triangle passes every filter, because it nests exactly, but it trails the quadrilateral in all fourteen applications. What holds it back is the combination of alternating orientation, the lack of native interval arithmetic, and incompatibility with raster data and with the cartographic legacy.
+
+Without the elimination filter, the hexagon reaches 44% in total, less than half of the quadrilateral's 93%.
+
+## Limits of the assessment and Delphi validation
+
+The main weakness is circularity: the criteria and weights were chosen by the author of the proposal, and several criteria naturally favour the square. The weights of step 2 should therefore be treated as a hypothesis.
+
+The planned validation has four components:
+
+- submit the weights to an independent panel, using the Delphi method, with experts in official statistics, cadastre and registry, remote sensing, addressing and logistics, health and emergency services, and academia;
+- allow the panel to add applications and properties, including those favourable to the hexagon and the triangle;
+- weight the applications by the institutional size of their users;
+- check, by simulation, how far the ranking of the geometries withstands variations in the weights.
+
+In the baseline, random perturbations of ±1 and ±2 applied to all nonzero weights kept the ranking quadrilateral > triangle > hexagon in every simulation. This test, however, does not alter the filter, the grades, or the properties relevant to each application, which are precisely what the Delphi rounds should challenge.
+
+The quadrilateral advantage is likely to hold as long as P1a, P2 and P7 carry relevant weight. These are the most objective criteria in the assessment.
+
+## References
+
+- Jaulin, L.; Kieffer, M.; Didrit, O.; Walter, É. (2001). *Applied Interval Analysis*. Springer.
+- Linstone, H. A.; Turoff, M. (eds.) (1975). *The Delphi Method: Techniques and Applications*. Addison-Wesley.
+- Sahr, K.; White, D.; Kimerling, A. J. (2003). Geodesic discrete global grid systems. *Cartography and Geographic Information Science*, 30(2), 121–134.
+- ISO 19170-1:2021. Discrete Global Grid Systems — Part 1.
+- OGC 21-038r1. OGC API – Discrete Global Grid Systems, Part 1: Core.
+- IBGE. Grade Estatística (Statistical Grid).
