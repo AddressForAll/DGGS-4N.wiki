@@ -79,6 +79,16 @@ The relevance weights of each property for each application range from 0 to 3. T
 | Logistics and mobility | P4, P6 | no | 0.71 | 0.49 | **0.92** |
 | Emergency services | P3, P4 | no | 0.77 | 0.53 | **0.80** |
 
+**Consolidated result**:
+
+| Group | Quad. | Tri. | Hex. |
+|---|---|---|---|
+| YES, requires exact nesting (7 applications) | **100%** | 73% | eliminated (26% without filter) |
+| NO, no such requirement (7 applications) | **87%** | 50% | 62% |
+| Total (14 applications) | **93%** | 62% | 31% (44% without filter) |
+
+Each percentage is the mean degree to which the properties relevant to the group are satisfied. In the filtered total, the eliminated hexagon counts as zero in the YES group applications.
+
 ### The applications and the role of zone shape
 
 **Official statistics and disclosure control.** Gridded dissemination requires aggregating zones until the minimum number of units that protects statistical confidentiality is reached. The nested hierarchy does this adaptively, with fine zones in dense areas and aggregated zones in sparse ones, and the sums are exact only if nesting is exact. This is established practice: the 2021 EU census was disseminated on the 1 km² Grid_ETRS89-LAEA grid, with confidential values suppressed (Commission Implementing Regulation (EU) 2018/1799), and national offices such as INSEE (200 m), Statistics Netherlands (100 m and 500 m) and IBGE (200 m in urban areas, 1 km in rural areas) publish grid statistics.
@@ -129,16 +139,6 @@ The Index rests on two assumptions that a national grid directly serves. The nat
 | National statistics | 72% | Gridded dissemination with suppression of small counts opens data that would be disclosive at address level. |
 
 More generally, the grid simplifies the collection and management of national data. A location is recorded once, as a zone identifier at the finest level, and every coarser aggregation follows by truncation, without re-geocoding. Municipal and sectoral datasets keyed by zone identifiers can be consolidated nationally without first harmonising their boundaries, which is precisely the consolidated dataset the Index expects of national governments.
-
-## Consolidated result
-
-| Group | Quad. | Tri. | Hex. |
-|---|---|---|---|
-| YES, requires exact nesting (7 applications) | **100%** | 73% | eliminated (26% without filter) |
-| NO, no such requirement (7 applications) | **87%** | 50% | 62% |
-| Total (14 applications) | **93%** | 62% | 31% (44% without filter) |
-
-Each percentage is the mean degree to which the properties relevant to the group are satisfied. In the filtered total, the eliminated hexagon counts as zero in the YES group applications.
 
 ## Reading the results
 
