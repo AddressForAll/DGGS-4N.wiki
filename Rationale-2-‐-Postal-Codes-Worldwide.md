@@ -1,5 +1,6 @@
 &nbsp; *Postal Codes Worldwide: Limits of Classic Postal Codes and Requirements for Modern Ones*
 
+&nbsp; DGGS-4N as solution, that meets the demand for more efficient, multipurpose postal codes, particularly in developing nations.
 
 **Abstract**
 
@@ -10,6 +11,8 @@ Classic postal codes, most of them designed between the 1960s and the 1980s to o
 # 1. The classic postal code model
 
 A **postal code** is a geocode included in a postal address in order to classify mail logistically [1] and to lend some integrity to the information in the full written address. Because it is a nationwide service that requires regulation, a postal code system is necessarily an official system of the country, and each country is sovereign in choosing the geocode system it adopts.
+
+&nbsp; <img width="420" alt="postal illustration" src="https://github.com/user-attachments/assets/b46757fc-5290-4f37-9ab9-bdd64be13194" /> *Figure 0. The Brazilian CEP as postal  code example.*
 
 Most postal codes in use, which this article collectively calls "classic postal codes" (the ZIP code, Brazil's CEP and their equivalents), were introduced between the 1960s and the 1980s and follow the model popularised by the US *ZIP code* (1963): a sequence of 3 to 10 characters, usually digits, read from left to right as a hierarchy of postal zones, sometimes with final digits identifying streets or smaller zones without hierarchy [1]. As a general model, typical postal codes follow the syntax **DD...D-DDD**, where "D" is a decimal or alphanumeric digit, "..." stands for further digits according to national convention, and "-" is an optional separator used to aid reading and memorisation.
 
@@ -146,7 +149,7 @@ Geographic grid systems such as INSPIRE and ISO 19170-1 require a regular tessel
 
 Multipurpose use, especially in information systems, requires coverages and an unambiguous association between every point in space and its cell, at every level. Hexagons cannot be subdivided exactly into smaller hexagons: in the H3 system, for example, child cells only approximate the parent cell [22]. As a result, hierarchical aggregation is no longer exact. Quadrilateral cells, by contrast, work well in coverages, in a quadtree hierarchy.
 
-When considering postal and logistics applications, as well as the full spectrum of applications relevant to government management, as examined in the assessment of "cell shape for the applications of a national grid" in [Rationale 1](https://github.com/AddressForAll/DGGS-4N/wiki/Rationale-1-%E2%80%90-cell-shape-for-the-applications-of-a-national-grid#step-2-relevance-of-the-properties-and-score-per-application); the final conclusion, as presented in the "Step 2" section, shows a 93% preference for quadrilateral tessellations, 62% for triangular, and 31% for hexagonal.
+When considering postal and logistics applications, as well as the full spectrum of applications relevant to government management, as examined in the assessment of "cell shape for the applications of a national grid" in [**Rationale 1**](https://github.com/AddressForAll/DGGS-4N/wiki/Rationale-1-%E2%80%90-cell-shape-for-the-applications-of-a-national-grid#step-2-relevance-of-the-properties-and-score-per-application); the final conclusion, as presented in the "Step 2" section, shows a 93% preference for quadrilateral tessellations, 62% for triangular, and 31% for hexagonal.
 
 It is no coincidence that the national grids mentioned here, INSPIRE, JIS X 0410, DIGIPIN [23], GhanaPostGPS [24] and the new Panamanian code [25], are all quadrilateral. The postal code grid should therefore be **quadrilateral**, with a refinement-2 hierarchy (a quadtree with rectangular intermediate levels).
 
@@ -154,11 +157,8 @@ It is no coincidence that the national grids mentioned here, INSPIRE, JIS X 0410
 
 The few fine-grained postal geocodes already official or in the process of becoming so, such as DIGIPIN, GhanaPostGPS and the Panamanian code, highlight an important point: the geocode must take advantage of the country's geographic extent, whose area is tens to thousands of times smaller than the Earth's surface. Global geocodes such as Geohash, OLC, H3 and S2 need not be discarded, but they should be **adapted to the local extent**, as the INSPIRE Tile System suggests [19]. Germany's national coverage under INSPIRE and India's under DIGIPIN, which uses its own bounding box [23], are examples of this adaptation.
 
-![Germany in the INSPIRE grid](URL_IMAGE8)
-
-![India in DIGIPIN](URL_IMAGE11)
-
-*Figure 6. National coverages: Germany in the INSPIRE standard (top) and India in DIGIPIN (bottom).*
+&nbsp; 
+<img width="400" alt="Germany in the INSPIRE grid" src="https://github.com/user-attachments/assets/f1121c26-b722-4c4f-9183-9211ea3decf1" />&nbsp;<img width="400" alt="India in DIGIPIN" src="https://github.com/user-attachments/assets/8ee04133-b63d-4401-958c-4e28f5a95664" /><br/>*Figure 6. National coverages: Germany in the INSPIRE standard (top) and India in DIGIPIN (bottom).*
 
 ## 3.6 Brevity
 
@@ -181,13 +181,15 @@ Even in the largest countries in the world, an eight-character national code is 
 
 The postal code is a cultural good and must be **free** of royalties. This requires more than a permissive licence: it requires the **entire algorithm** (encoding, decoding and any name resolution) to be published and reproducible, so that no one needs the operator's database to know a code. Mixed geocodes, which combine a place name with a local grid, are particularly prone to the **black-box problem**: if the correspondence between names and reference points is not published, the code can only be resolved by the provider's service. This is the case of the short version of Plus Codes, whose Name Resolver is not public [26].
 
-![Name resolution in the short version of Plus Codes](URL_IMAGE3)
-
-*Figure 7. Name resolution in the short version of Plus Codes: the central step is a black box.*
+&nbsp; <img width="424" alt="Name resolution in the short version of Plus Codes" src="https://github.com/user-attachments/assets/665f6160-4413-49c1-b289-ca052968e8fb" /><br/>*Figure 7. Name resolution in the short version of Plus Codes: the central step is a black box.*
 
 Even state-run, free-to-use systems can fail this requirement. Panama's new postal code, launched in 2026, can be looked up free of charge on an official portal [25], but its specification has not been published: the only technical description available, a four-level hierarchical grid anchored at 10°N, 83.5°W, with a base-30 alphabet and final cells of about 3 m, results from reverse engineering of the portal's own code by an independent developer [27]. A code that can only be reliably computed by the official service reproduces the black-box problem at national scale.
 
 Sovereignty, in turn, requires that the country be able to adjust the system's parameters (projection, extent, alphabet, prefixes) without depending on third parties. An open national system meets both requirements; a global service run by a private company, such as the one adopted in Mongolia [28], meets neither.
+
+## 4. Conclusion
+
+DGGS-4N seems a good solution, its geocodes as a replacement for the *classical postal code* and its framework as postal code infrastructure, that meets the demand for more efficient, multipurpose postal codes, particularly in developing nations.
 
 # References
 
