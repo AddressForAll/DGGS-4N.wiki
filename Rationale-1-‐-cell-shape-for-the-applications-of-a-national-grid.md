@@ -1,4 +1,4 @@
-&nbsp; *Comparison of quadrilateral, triangular and hexagonal zones in the DGGS-4N proposal*
+&nbsp; *Comparison of quadrilateral, triangular and hexagonal zones in the DGGS-4N proposal*<br/>&nbsp; Main section [Step 2](#step-2-relevance-of-the-properties-and-score-per-application)
 
 ## Purpose
 
