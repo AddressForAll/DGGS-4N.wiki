@@ -46,7 +46,7 @@ Ratings range from 0 (not satisfied) to 1 (fully satisfied).
 
 **P3, prefix geocode.** Bit interleaving along Morton and Hilbert curves produces zone identifiers whose truncation is exactly equivalent to moving up one refinement level. In DGGS-4N, the geocode is the textual form of the zone identifier (zone_id), so this property applies to both. Triangles admit analogous schemes, but with additional orientation rules. Hexagons admit them only over approximate hierarchies.
 
-**P4, uniform neighbourhood.** The hexagon has six equidistant neighbours, all sharing an edge. The square has four edge neighbours and four vertex neighbours, at two different distances (three for the 1:2 rectangles of odd levels). The triangle has three types of neighbourhood.
+**P4, uniform neighbourhood.** The hexagon has six equidistant neighbours, all sharing an edge. The square has four edge neighbours and four vertex neighbours, at two different distances (three for the 1:2 rectangles of odd levels). The triangle has three types of neighbourhood.<br/>&nbsp; <img width="430" alt="Neighbourhood of a cell in a triangular grid (left) and a quadrilateral grid (right)" src="https://github.com/user-attachments/assets/589a1027-2e0f-4b00-ae62-365a6fb62037" />
 
 **P5, congruent orientation.** Triangular zones alternate between upward and downward orientation, which complicates operations and encoding. Squares and hexagons are all congruent under translation.
 
@@ -117,7 +117,7 @@ Each percentage is the mean degree to which the properties relevant to the group
 
 ### Note on applications
 
-DGGS databases can leverage economies of scale in online usage, as well as efficiency in data partitioning and federation.
+DGGS databases can leverage economies of scale in distributed databases, as well as efficiency in data partitioning, federation and online usage.
 
 An example of the gain in scale that partitioning space into discrete units provides comes from video games. Minecraft organises its world into blocks, a quantised model of reality similar to that of DGGS modelling, and sends each player only the blocks near them. In 2011, when match-based games typically supported up to 64 simultaneous players, a single Minecraft world brought together 2,622 players, a record registered by Guinness World Records. Other factors contributed, such as the game’s simplified physics, but it is the partitioning of space that makes it possible to distribute the load.
 
