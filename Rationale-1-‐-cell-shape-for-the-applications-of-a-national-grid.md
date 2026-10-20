@@ -6,7 +6,7 @@ A discrete national grid serves very different users: official statistics, cadas
 
 This page assesses, application by application, the suitability of three zone shapes: quadrilateral (with a nested binary hierarchy, quadtree-compatible), triangular and hexagonal. The aim is to verify whether imposing the quadrilateral zone is justified by the applications, rather than by preference or tradition.
 
-The assessment separates what is objective (the geometric properties of each shape) from what is judgment (how much each application depends on each property). The weights in the second step are the author's baseline, to be submitted to a panel using the Delphi method. To submit the survey questionnaires, the repository [git.afa.codes/dngs-cell-geometry](https://git.afa.codes/dngs-cell-geometry) was set up. The results here are still preliminary.
+The assessment separates what is objective (the geometric properties of each shape) from what is judgment (how much each application depends on each property). The weights in the second step are the author's baseline, to be submitted to a panel using the Delphi method. To submit the survey questionnaires, the repository [git.afa.codes/dngs-cell-geometry](https://git.afa.codes/dngs-cell-geometry) was set up. The results here, in the “Step 2” section, remain preliminary.
 
 ## Two-stage method
 
