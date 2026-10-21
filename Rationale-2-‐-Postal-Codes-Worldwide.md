@@ -25,7 +25,7 @@ This **classic postal code model** has the purposes and design decisions summari
 | **f3. Support postal routing**: in sorting centres, mail is organised and grouped by postal code; thanks to the hierarchy, prefixes identify sorting stages. | **d3. Be easy to remember** for citizens (f4), who must memorise their own home code for years (f2): a short code (few digits) and/or a mnemonic one (associated with names). |
 | **f4. Support citizens in logistics operations in general**: use of the postal code to describe the address of a delivery or meeting point. | **d4. Limit the precision** of the entities identified, in order to reduce creation and maintenance costs, ensure greater stability (f2) and shorter length (d3). |
 
-*Table 1. Purposes and design decisions of the classic model.*
+*Table 1. Purposes (f1, f2, ...) and design decisions (d1, d2, ...) of the classic model.  Note that the "f" and "d" numbers are not related.*
 
 Some specific decisions typical of this model should also be noted:
 
@@ -101,11 +101,11 @@ The four crises share a common root. Each design decision of the classic model w
 
 | Classic decision | Why it fails today | What replaces it |
 |:----------------------|:---------------------------|:---------------------------|
-| **d1.** Identify administrative entities (streets, block faces, post offices) | Entities change names and boundaries; where names and numbers are missing, there is nothing to identify. | Identify **portions of space** (cells), stable by definition. |
-| **d2.** Hierarchy of ranges reserved according to projections | Projections are wrong; reservations waste most of the capacity; successive reforms. | Hierarchy **by regular subdivision** of the grid, without reservations. |
-| **d3.** Short, memorable code | Still valid, but incompatible with d4 when precision is required. | Brevity achieved through the **national extent** and a larger alphabet (Section 3.6). |
-| **d4.** Limit precision to reduce cost | The cost of precision is zero when the code is computed. | **Variable** precision: code length is proportional to resolution. |
-| Central authority that assigns and sells the code | Creates monopoly, opacity and exclusion of the unserved. | Code **computable** by anyone; the authority merely validates. |
+| **c1.** Identify administrative entities (streets, block faces, post offices) | Entities change names and boundaries; where names and numbers are missing, there is nothing to identify. | Identify **zones of space** (cells), stable by definition. |
+| **c2.** Hierarchy of ranges reserved according to projections | Projections are wrong; reservations waste most of the capacity; successive reforms. | Hierarchy **by regular subdivision** of the grid, without reservations. |
+| **c3.** Short, memorable code | Still valid, but incompatible with d4 when precision is required. | Brevity achieved through the **national extent** and a larger alphabet (Section 3.6). |
+| **c4.** Limit precision to reduce cost | The cost of precision is zero when the code is computed. | **Variable** precision: code length is proportional to resolution. |
+| **c5.** Central authority that assigns and sells the code | Creates monopoly, opacity and exclusion of the unserved. | Code **computable** by anyone; the authority merely validates. |
 
 *Table 3. Why the classic decisions no longer work.*
 
@@ -135,7 +135,7 @@ Multipurpose use is, above all, an **economic requirement**. Since persuading a 
 
 Multipurpose use can also be required computationally. Perhaps the broadest requirement of a geographic grid system is its **reuse as an information system**. The ISO 19170-1 standard [16], consolidated in 2021, set out a modern view of GIS in which spatial information is related directly to grid cells: the *Discrete Global Grid System* (DGGS). This requires equal-area cells, refined according to a hierarchy of child cells, but it does not require a global system. A less ambitious derived specification replaces global coverage with national coverage, resulting in what we call a *DGGS for Nations* (DGGS-4N).
 
-In a hierarchical grid, the identifier of the parent cell is a prefix of its children's, and parent cells aggregate the information of their children. It is then possible to: (i) record information in the smallest cells of the hierarchy; (ii) compare it statistically, which equal area allows; (iii) retrieve it summarised in parent cells, at the desired scale; (iv) summarise it in coverage zones expressed as a [quadtree](https://en.wikipedia.org/wiki/Quadtree) of cells; and (v) make inferences through [map algebra](https://en.wikipedia.org/wiki/Map_algebra). Since these operations reduce to prefix comparisons and operations on bit strings ordered by a Morton curve [17], these systems are efficient both in Big Data and on smartphones.
+In a hierarchical grid, the identifier of the parent cell is a prefix of its children's, and parent cells aggregate the information of their children. It is then possible to: (i) record information in the smallest cells of the hierarchy; (ii) compare it statistically, which equal area allows; (iii) retrieve it summarised in parent cells, at the desired scale; (iv) summarise it in coverage zones expressed as a [quadtree](https://en.wikipedia.org/wiki/Quadtree) of cells; and (v) make inferences through [map algebra](https://en.wikipedia.org/wiki/Map_algebra). Since these operations reduce to prefix comparisons and operations on bit strings ordered by a space-filling curve [17], these systems are efficient both in Big Data and on smartphones.
 
 <img width="840" alt="Grid as information system" src="https://github.com/user-attachments/assets/e28cc3b1-7290-4d03-81a7-99f4658fc32a" /><br/>*Figure 2. Zones as information collections, and parent-zones as summarizers.*
 
@@ -162,7 +162,7 @@ It is no coincidence that the national grids mentioned here, INSPIRE, JIS X 0410
 The few fine-grained postal geocodes already official or in the process of becoming so, such as DIGIPIN, GhanaPostGPS and the Panamanian code, highlight an important point: the geocode must take advantage of the country's geographic extent, whose area is tens to thousands of times smaller than the Earth's surface. Global geocodes such as Geohash, OLC, H3 and S2 need not be discarded, but they should be **adapted to the local extent**, as the INSPIRE Tile System suggests [19]. Germany's national coverage under INSPIRE and India's under DIGIPIN, which uses its own bounding box [23], are examples of this adaptation.
 
 &nbsp; 
-<img width="400" alt="Germany in the INSPIRE grid" src="https://github.com/user-attachments/assets/f1121c26-b722-4c4f-9183-9211ea3decf1" />&nbsp;<img width="400" alt="India in DIGIPIN" src="https://github.com/user-attachments/assets/8ee04133-b63d-4401-958c-4e28f5a95664" /><br/>*Figure 6. National coverages: Germany in the INSPIRE standard (top) and India in DIGIPIN (bottom).*
+<img width="400" alt="Germany in the INSPIRE grid" src="https://github.com/user-attachments/assets/f1121c26-b722-4c4f-9183-9211ea3decf1" />&nbsp;<img width="400" alt="India in DIGIPIN" src="https://github.com/user-attachments/assets/8ee04133-b63d-4401-958c-4e28f5a95664" /><br/>*Figure 6. National coverages: Germany in the INSPIRE standard (left) and India in DIGIPIN (right).*
 
 ## 3.6 Brevity
 
