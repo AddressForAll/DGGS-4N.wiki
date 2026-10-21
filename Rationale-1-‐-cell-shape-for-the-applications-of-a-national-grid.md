@@ -135,7 +135,7 @@ Perhaps the broadest requirement of a DGGS is its **use as an information system
 
 In a hierarchical grid, the identifier of the parent cell is a prefix of its children's, and parent cells aggregate the information of their children. It is then possible to: (i) record information in the smallest cells of the hierarchy; (ii) compare it, which equal area allows; (iii) retrieve it summarized in parent cells, at the desired scale; (iv) summarizing it in coverage zones expressed as a [quadtree](https://en.wikipedia.org/wiki/Quadtree) of cells; and (v) make inferences through [map algebra](https://en.wikipedia.org/wiki/Map_algebra). 
 
-<img width="840" alt="Grid as information system" src="https://github.com/user-attachments/assets/e28cc3b1-7290-4d03-81a7-99f4658fc32a" /><br/>*Figure 2. Zones as information collections, and parent-zones as summarizers.*
+<img width="840" alt="Grid as information system" src="https://github.com/user-attachments/assets/e28cc3b1-7290-4d03-81a7-99f4658fc32a" />
 
 All applications can be implemented operationally with much greater efficiency when the grid system also serves as the primary information system, replacing traditional GIS. In this context, we can evaluate whether the cell shape has an impact, and, if so, which shape allows for a better implementation of the information system. Two properties can be highlighted:
 
@@ -156,8 +156,6 @@ The Index rests on two assumptions that a national grid directly serves. The nat
 | National statistics | 72% | Gridded dissemination with suppression of small counts opens data that would be disclosive at address level. |
 
 More generally, the grid simplifies the collection and management of national data. A location is recorded once, as a zone identifier at the finest level, and every coarser aggregation follows by truncation, without re-geocoding. Municipal and sectoral datasets keyed by zone identifiers can be consolidated nationally without first harmonising their boundaries, which is precisely the consolidated dataset the Index expects of national governments.
-
-
 
 ## Reading the results
 
@@ -188,15 +186,19 @@ The quadrilateral advantage is likely to hold as long as P1a, P2 and P7 carry re
 
 ## References
 
+- Barbiero, M. A.; Vieira, C. A. O. (2025). Spatialization of Territorial Parcels for Efficient Land Management. *FIG Brazil Joint Land Administration Conference (3DLA2025)*, 1(1). https://ojs.sites.ufsc.br/index.php/fig/article/view/8844
 - Cohn, A. G.; Gotts, N. M. (1996). The 'egg-yolk' representation of regions with indeterminate boundaries. In: Burrough, P. A.; Frank, A. U. (eds.), *Geographic Objects with Indeterminate Boundaries*. Taylor & Francis, pp. 171–187.
+- Enemark, S.; Bell, K. C.; Lemmen, C.; McLaren, R. (2014). *Fit-For-Purpose Land Administration*. FIG Publication No. 60. Joint FIG / World Bank publication. International Federation of Surveyors. https://www.fig.net/pub/figpub/pub60/figpub60.htm
 - European Commission (2018). Commission Implementing Regulation (EU) 2018/1799 of 21 November 2018 on the establishment of a temporary direct statistical action for the dissemination of selected topics of the 2021 population and housing census geocoded to a 1 km² grid.
 - Francisco, E. R. et al. (2020). Towards an "à la carte" approach to public-sector engagement: balancing technology, governance, and maturity. In: *Proceedings of the 2nd Brazilian Symposium on Spatial Data Infrastructure (SBIDE)*. INDE, pp. 158–159. https://web.archive.org/web/20220722021706/https://www.inde.gov.br/images/inde/ANAIS_2SBIDE.pdf
 - Gargantini, I. (1982). An effective way to represent quadtrees. *Communications of the ACM*, 25(12), 905–910.
 - GRID3 (n.d.). Using geospatial data techniques to fight disease and improve population estimates. Royal Geographical Society. https://www.rgs.org/about-us/what-is-geography/impact-of-geography/grid3-using-geospatial-data-techniques-to-fight-disease-and-improve-population-estimates/
+- Guinness World Records (2011). Most concurrent players in one Minecraft world (Yogscast, 1 August 2011). https://guinnessworldrecords.com/world-records/117555-most-concurrent-players-in-one-minecraft-world
 - Hunter, G. M.; Steiglitz, K. (1979). Operations on images using quad trees. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 1(2), 145–153.
 - IBGE (n.d.). Grade Estatística (Statistical Grid).
 - IBGE (2016). Grade Estatística permite obter dados do Censo 2010 para diversos recortes espaciais. Agência IBGE Notícias.
 - India Post (n.d.). DIGIPIN. https://github.com/INDIAPOST-gov/digipin
+- ISO (2004). ISO 19125-1:2004. Geographic information — Simple feature access — Part 1: Common architecture.
 - ISO (2021). ISO 19170-1:2021. Discrete Global Grid Systems — Part 1.
 - Jaulin, L.; Kieffer, M.; Didrit, O.; Walter, É. (2001). *Applied Interval Analysis*. Springer.
 - Jaulin, L.; Walter, É. (1993). Set inversion via interval analysis for nonlinear bounded-error estimation. *Automatica*, 29(4), 1053–1064.
@@ -204,6 +206,7 @@ The quadrilateral advantage is likely to hold as long as P1a, P2 and P7 carry re
 - Open Geospatial Consortium (n.d.). OGC 21-038r1. OGC API – Discrete Global Grid Systems, Part 1: Core.
 - Open Knowledge International (2015). Global Open Data Index: Methodology. https://index.okfn.org/methodology/
 - Open Knowledge International (2017). Global Open Data Index: Dataset overview (2016 edition). https://index.okfn.org/dataset/ (archived project).
+- Orenstein, J. A. (1986). Spatial query processing in an object-oriented database system. In: *Proceedings of the 1986 ACM SIGMOD International Conference on Management of Data*, pp. 326–336. Also in *SIGMOD Record*, 15(2).
 - Pawlak, Z. (1982). Rough sets. *International Journal of Computer and Information Sciences*, 11(5), 341–356.
 - Perkal, J. (1956). On epsilon length. *Bulletin de l'Académie Polonaise des Sciences*, Cl. III, 4, 399–403.
 - Sahr, K.; White, D.; Kimerling, A. J. (2003). Geodesic discrete global grid systems. *Cartography and Geographic Information Science*, 30(2), 121–134.
