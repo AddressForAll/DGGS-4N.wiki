@@ -135,11 +135,13 @@ Multipurpose use is, above all, an **economic requirement**. Since persuading a 
 
 Multipurpose use can also be required computationally. Perhaps the broadest requirement of a geographic grid system is its **reuse as an information system**. The ISO 19170-1 standard [16], consolidated in 2021, set out a modern view of GIS in which spatial information is related directly to grid cells: the *Discrete Global Grid System* (DGGS). This requires equal-area cells, refined according to a hierarchy of child cells, but it does not require a global system. A less ambitious derived specification replaces global coverage with national coverage, resulting in what we call a *DGGS for Nations* (DGGS-4N).
 
+> **Note.** ISO 19170-1 and the OGC API DGGS prefer the term *zone* for the region identified by a zone identifier, reserving *cell* for its geometry. This article follows the usage of national grids (INSPIRE, JIS X 0410, DIGIPIN) and of Geohash, S2 and H3, and uses *cell* throughout, equivalent to the DGGS *zone*. In a quadtree hierarchy with exact nesting, as adopted here, the two notions coincide, since every child cell is entirely contained in its parent.
+
 In a hierarchical grid, the identifier of the parent cell is a prefix of its children's, and parent cells aggregate the information of their children. It is then possible to: (i) record information in the smallest cells of the hierarchy; (ii) compare it statistically, which equal area allows; (iii) retrieve it summarised in parent cells, at the desired scale; (iv) summarise it in coverage zones expressed as a [quadtree](https://en.wikipedia.org/wiki/Quadtree) of cells; and (v) make inferences through [map algebra](https://en.wikipedia.org/wiki/Map_algebra). Since these operations reduce to prefix comparisons and operations on bit strings ordered by a space-filling curve [17], these systems are efficient both in Big Data and on smartphones.
 
-<img width="840" alt="Grid as information system" src="https://github.com/user-attachments/assets/e28cc3b1-7290-4d03-81a7-99f4658fc32a" /><br/>*Figure 2. Zones as information collections, and parent-zones as summarizers.*
+<img width="840" alt="Grid as information system" src="https://github.com/user-attachments/assets/e28cc3b1-7290-4d03-81a7-99f4658fc32a" /><br/>*Figure 3. Cells as information collections, and parent cells as summarisers.*
 
-If the postal code is the cell identifier itself, every address is spatially indexed from birth, and the code prefix automatically becomes a statistical aggregation unit. It is this coincidence that allows the implementation cost to be shared among logistics, cadastre and science.
+If the postal code is the cell identifier itself, every address is spatially indexed from birth, and the code prefix automatically becomes a statistical aggregation unit. It is this coincidence that allows the implementation cost to be shared among logistics, cadastre and science. China offers the largest-scale instance of this coincidence: the GeoSOT model [29], a quadtree over latitude and longitude, became the basis of its national grid standards, and since 2023 the national standard for delivery addresses encodes each delivery location as a cell of the BeiDou variant of that grid [30].
 
 ## 3.3 Equal area and association with the official statistical grid
 
@@ -155,14 +157,14 @@ Multipurpose use, especially in information systems, requires coverages and an u
 
 When considering postal and logistics applications, as well as the full spectrum of applications relevant to government management, as examined in the assessment of "cell shape for the applications of a national grid" in [**Rationale 1**](https://github.com/AddressForAll/DGGS-4N/wiki/Rationale-1-%E2%80%90-cell-shape-for-the-applications-of-a-national-grid#step-2-relevance-of-the-properties-and-score-per-application); the final conclusion, as presented in the "Step 2" section, shows a 93% preference for quadrilateral tessellations, 62% for triangular, and 31% for hexagonal.
 
-It is no coincidence that the national grids mentioned here, INSPIRE, JIS X 0410, DIGIPIN [23], GhanaPostGPS [24] and the new Panamanian code [25], are all quadrilateral. The postal code grid should therefore be **quadrilateral**, with a refinement-2 hierarchy (a quadtree with rectangular intermediate levels).
+It is no coincidence that the national grids mentioned here, INSPIRE, JIS X 0410, the Chinese GeoSOT and BeiDou grids [29], [30], DIGIPIN [23], GhanaPostGPS [24] and the new Panamanian code [25], are all quadrilateral. The postal code grid should therefore be **quadrilateral**, with a refinement-2 hierarchy (a quadtree with rectangular intermediate levels).
 
 ## 3.5 National domain
 
 The few fine-grained postal geocodes already official or in the process of becoming so, such as DIGIPIN, GhanaPostGPS and the Panamanian code, highlight an important point: the geocode must take advantage of the country's geographic extent, whose area is tens to thousands of times smaller than the Earth's surface. Global geocodes such as Geohash, OLC, H3 and S2 need not be discarded, but they should be **adapted to the local extent**, as the INSPIRE Tile System suggests [19]. Germany's national coverage under INSPIRE and India's under DIGIPIN, which uses its own bounding box [23], are examples of this adaptation.
 
 &nbsp; 
-<img width="400" alt="Germany in the INSPIRE grid" src="https://github.com/user-attachments/assets/f1121c26-b722-4c4f-9183-9211ea3decf1" />&nbsp;<img width="400" alt="India in DIGIPIN" src="https://github.com/user-attachments/assets/8ee04133-b63d-4401-958c-4e28f5a95664" /><br/>*Figure 6. National coverages: Germany in the INSPIRE standard (left) and India in DIGIPIN (right).*
+<img width="400" alt="Germany in the INSPIRE grid" src="https://github.com/user-attachments/assets/f1121c26-b722-4c4f-9183-9211ea3decf1" />&nbsp;<img width="400" alt="India in DIGIPIN" src="https://github.com/user-attachments/assets/8ee04133-b63d-4401-958c-4e28f5a95664" /><br/>*Figure 4. National coverages: Germany in the INSPIRE standard (left) and India in DIGIPIN (right).*
 
 ## 3.6 Brevity
 
@@ -185,11 +187,13 @@ Even in the largest countries in the world, an eight-character national code is 
 
 The postal code is a cultural good and must be **free** of royalties. This requires more than a permissive licence: it requires the **entire algorithm** (encoding, decoding and any name resolution) to be published and reproducible, so that no one needs the operator's database to know a code. Mixed geocodes, which combine a place name with a local grid, are particularly prone to the **black-box problem**: if the correspondence between names and reference points is not published, the code can only be resolved by the provider's service. This is the case of the short version of Plus Codes, whose Name Resolver is not public [26].
 
-&nbsp; <img width="424" alt="Name resolution in the short version of Plus Codes" src="https://github.com/user-attachments/assets/665f6160-4413-49c1-b289-ca052968e8fb" /><br/>*Figure 7. Name resolution in the short version of Plus Codes: the central step is a black box.*
+&nbsp; <img width="424" alt="Name resolution in the short version of Plus Codes" src="https://github.com/user-attachments/assets/665f6160-4413-49c1-b289-ca052968e8fb" /><br/>*Figure 5. Name resolution in the short version of Plus Codes: the central step is a black box.*
 
 Even state-run, free-to-use systems can fail this requirement. Panama's new postal code, launched in 2026, can be looked up free of charge on an official portal [25], but its specification has not been published: the only technical description available, a four-level hierarchical grid anchored at 10°N, 83.5°W, with a base-30 alphabet and final cells of about 3 m, results from reverse engineering of the portal's own code by an independent developer [27]. A code that can only be reliably computed by the official service reproduces the black-box problem at national scale.
 
 Sovereignty, in turn, requires that the country be able to adjust the system's parameters (projection, extent, alphabet, prefixes) without depending on third parties. An open national system meets both requirements; a global service run by a private company, such as the one adopted in Mongolia [28], meets neither.
+
+> **Note: grid culture in postal codes.** Once a country adopts a grid as an official spatial reference, the grid tends to become a shared language across sectors, and this, more than any single application, is what lowers the cost of later technological transitions. China illustrates the point. The GeoSOT model [29], developed from 2009 onwards and made a national standard in 2021, was reused, in its BeiDou variant, by the postal sector: the 2022 national standard for delivery addresses encodes each delivery point as a grid cell with height or floor, in order to unify the incompatible sorting codes of different couriers, while the six-digit postal code remains in use [30], [31]. Neither grid is equal-area, so neither meets the requirement of Section 3.3. However, data already indexed by cells can later be translated cell to cell instead of being geocoded again from text addresses. The lesson is that a country need not wait for global consensus: a national grid adopted early, anchored in legacy data and tied to at least one mandatory use, creates the culture in which the move to a more efficient grid becomes a translation rather than a rupture.
 
 ## 4. Conclusion
 
@@ -252,3 +256,9 @@ DGGS-4N seems a good solution, its geocodes as a replacement for the *classical 
 [27] KASS507. panama-postal: unofficial, reverse-engineered implementation of the Panamanian postal code algorithm (MIT licence). GitHub, 2026. <https://github.com/kass507/panama-postal>
 
 [28] GIM INTERNATIONAL. Mongolian Postal Service adopts what3words as national addressing system, 2016. <https://www.gim-international.com/content/news/mongolian-post-adopts-what3words-as-national-addressing-system>
+
+[29] CHENG, C.; TONG, X.; CHEN, B.; ZHAI, W. A subdivision method to unify the existing latitude and longitude grids. *ISPRS International Journal of Geo-Information*, v. 5, n. 9, 161, 2016. <https://www.mdpi.com/2220-9964/5/9/161>
+
+[30] SAMR; SAC. GB/T 41832-2022: Universal delivery address coding rule (in Chinese). <https://std.samr.gov.cn/gb/search/gbDetailed?id=EB58F4DA9027B2A2E05397BE0A0A7D33>
+
+[31] STATE POST BUREAU OF CHINA. Reply to proposal no. 3654 of the 3rd session of the 14th National People's Congress, 2025 (in Chinese). <https://www.spb.gov.cn/gjyzj/c200041/202510/745c2008e015403eb27fd9726f6bea07.shtml>
