@@ -31,7 +31,7 @@ We propose two complementary systematic surveys to assess:
 
 We have not yet identified studies in the scientific literature that jointly address these questions at the proposed scope. This observation should be verified through a structured literature search.
 
-An initial phase would focus on open-source solutions, allowing both surveys to examine publicly accessible evidence in greater depth. Relevant sources include [[GitHub](https://github.com/)](https://github.com/)—particularly issues and their associated discussions—[[GIS Stack Exchange](https://gis.stackexchange.com/)](https://gis.stackexchange.com/), [[Stack Overflow](https://stackoverflow.com/)](https://stackoverflow.com/), and specialized public forums. Where available, platform APIs and public activity histories would support reproducible data collection.
+An initial phase would focus on open-source solutions, allowing both surveys to examine publicly accessible evidence in greater depth. Relevant sources include [GitHub](https://github.com/) (particularly _issues_ and their associated discussions), [GIS Stack Exchange](https://gis.stackexchange.com/), [Stack Overflow](https://stackoverflow.com/) and specialized public forums. Where available, platform APIs and public activity histories would support reproducible data collection.
 
 The proposed methodology would:
 
