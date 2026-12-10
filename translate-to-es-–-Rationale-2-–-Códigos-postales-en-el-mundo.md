@@ -1,8 +1,8 @@
 **Códigos postales en el mundo: límites de los códigos postales clásicos y requisitos para los modernos**
 
-<p class="subtitle">El DGGS-4N como solución que responde a la demanda de códigos postales más eficientes y multipropósito, en particular en los países en desarrollo.</p>
+&nbsp; El DGGS-4N como solución que responde a la demanda de códigos postales más eficientes y multipropósito, en particular en los países en desarrollo.
 
-<p class="meta">Peter Krauss, AddressForAll. Traducción al español del original en inglés publicado en la wiki del proyecto DGGS-4N (<a href="https://github.com/AddressForAll/DGGS-4N/wiki/Rationale-2-%E2%80%90-Postal-Codes-Worldwide">github.com/AddressForAll/DGGS-4N/wiki</a>). La versión en inglés es la oficial.</p>
+*Peter Krauss, AddressForAll. Traducción al español del original en inglés publicado en la wiki del proyecto DGGS-4N ([github.com/AddressForAll/DGGS-4N/wiki](https://github.com/AddressForAll/DGGS-4N/wiki/Rationale-2-%E2%80%90-Postal-Codes-Worldwide)). La versión en inglés es la oficial.*
 
 **Resumen**
 
@@ -14,23 +14,20 @@ Los códigos postales clásicos, diseñados en su mayoría entre las décadas de
 
 Un **código postal** es un geocódigo incluido en una dirección postal con el fin de clasificar logísticamente la correspondencia [1] y de conferir cierta integridad a la información de la dirección completa escrita. Por tratarse de un servicio de alcance nacional que requiere regulación, un sistema de códigos postales es necesariamente un sistema oficial del país, y cada país es soberano para elegir el sistema de geocódigos que adopta.
 
-<figure class="fig"><img src="img1.png" style="width:56%" alt="Ilustración postal"/><figcaption>Figura 0. El CEP brasileño como ejemplo de código postal.</figcaption></figure>
+&nbsp; <img width="420" alt="postal illustration" src="https://github.com/user-attachments/assets/b46757fc-5290-4f37-9ab9-bdd64be13194" /> <br/>*Figura 0. El CEP brasileño como ejemplo de código postal.*
 
 La mayoría de los códigos postales en uso, que este artículo denomina colectivamente «códigos postales clásicos» (el ZIP code, el CEP de Brasil y sus equivalentes), se introdujeron entre las décadas de 1960 y 1980 y siguen el modelo popularizado por el *ZIP code* estadounidense (1963): una secuencia de 3 a 10 caracteres, generalmente dígitos, que se lee de izquierda a derecha como una jerarquía de zonas postales, a veces con dígitos finales que identifican calles o zonas menores sin jerarquía [1]. Como modelo general, los códigos postales típicos siguen la sintaxis **DD...D-DDD**, donde «D» es un dígito decimal o alfanumérico, «...» representa dígitos adicionales según la convención nacional y «-» es un separador opcional que facilita la lectura y la memorización.
 
 Este **modelo clásico de código postal** tiene los propósitos y las decisiones de diseño resumidos en la Tabla 1.
 
-<table class="t2col">
-<thead><tr><th>Propósitos (requisitos)</th><th>Decisiones generales</th></tr></thead>
-<tbody>
-<tr><td><strong>f1. Garantizar la integridad de la dirección</strong>: el código postal transporta información redundante pero confirmatoria sobre la dirección postal escrita en la forma &lt;nombre de la ciudad, nombre de la calle, número de puerta&gt;.</td><td><strong>d1. Identificar entidades geográficas de la dirección</strong>, como municipios, zonas administrativas, calles, tramos de calle y frentes de manzana: entidades mencionadas directa o indirectamente en la dirección completa. Justificación: satisfacer f1 de un modo legible para los carteros (f3) y para los ciudadanos (f4).</td></tr>
-<tr><td><strong>f2. Ser estable</strong>: permanecer inalterado durante décadas o, si fuera necesario, cambiar por extensión sin afectar a los códigos existentes (por ejemplo, añadiendo dígitos).</td><td><strong>d2. Formar una jerarquía sintáctica</strong>, en la que los prefijos ya transportan cierta información para el encaminamiento (f3) y para la confirmación de la dirección (f1), es decir, ya indican alguna entidad geográfica (d1).</td></tr>
-<tr><td><strong>f3. Apoyar el encaminamiento postal</strong>: en los centros de clasificación, la correspondencia se organiza y agrupa por código postal; gracias a la jerarquía, los prefijos identifican etapas de clasificación.</td><td><strong>d3. Ser fácil de recordar</strong> para los ciudadanos (f4), que deben memorizar el código de su propio domicilio durante años (f2): un código corto (pocos dígitos) y/o mnemotécnico (asociado a nombres).</td></tr>
-<tr><td><strong>f4. Apoyar a los ciudadanos en las operaciones logísticas en general</strong>: uso del código postal para describir la dirección de una entrega o de un punto de encuentro.</td><td><strong>d4. Limitar la precisión</strong> de las entidades identificadas, a fin de reducir los costos de creación y mantenimiento, asegurar mayor estabilidad (f2) y menor longitud (d3).</td></tr>
-</tbody>
-</table>
+| Propósitos (requisitos) | Decisiones generales |
+|:---------------------------------|:---------------------------------|
+| **f1. Garantizar la integridad de la dirección**: el código postal transporta información redundante pero confirmatoria sobre la dirección postal escrita en la forma &lt;nombre de la ciudad, nombre de la calle, número de puerta&gt;. | **d1. Identificar entidades geográficas de la dirección**, como municipios, zonas administrativas, calles, tramos de calle y frentes de manzana: entidades mencionadas directa o indirectamente en la dirección completa. Justificación: satisfacer f1 de un modo legible para los carteros (f3) y para los ciudadanos (f4). |
+| **f2. Ser estable**: permanecer inalterado durante décadas o, si fuera necesario, cambiar por extensión sin afectar a los códigos existentes (por ejemplo, añadiendo dígitos). | **d2. Formar una jerarquía sintáctica**, en la que los prefijos ya transportan cierta información para el encaminamiento (f3) y para la confirmación de la dirección (f1), es decir, ya indican alguna entidad geográfica (d1). |
+| **f3. Apoyar el encaminamiento postal**: en los centros de clasificación, la correspondencia se organiza y agrupa por código postal; gracias a la jerarquía, los prefijos identifican etapas de clasificación. | **d3. Ser fácil de recordar** para los ciudadanos (f4), que deben memorizar el código de su propio domicilio durante años (f2): un código corto (pocos dígitos) y/o mnemotécnico (asociado a nombres). |
+| **f4. Apoyar a los ciudadanos en las operaciones logísticas en general**: uso del código postal para describir la dirección de una entrega o de un punto de encuentro. | **d4. Limitar la precisión** de las entidades identificadas, a fin de reducir los costos de creación y mantenimiento, asegurar mayor estabilidad (f2) y menor longitud (d3). |
 
-<p class="caption">Tabla 1. Propósitos (f1, f2, ...) y decisiones de diseño (d1, d2, ...) del modelo clásico. Obsérvese que los números «f» y «d» no están relacionados entre sí.</p>
+*Tabla 1. Propósitos (f1, f2, ...) y decisiones de diseño (d1, d2, ...) del modelo clásico. Obsérvese que los números «f» y «d» no están relacionados entre sí.*
 
 Conviene señalar también algunas decisiones específicas típicas de este modelo:
 
@@ -40,7 +37,7 @@ Conviene señalar también algunas decisiones específicas típicas de este mode
 
 Los países pequeños y estables, como los Países Bajos, alcanzan la precisión deseada con pocos caracteres (seis, en ese caso), identificando un tramo de calle. Los países grandes y/o demográficamente inestables, como Estados Unidos, Canadá, Brasil o la India, necesitan más dígitos y aun así no logran la misma precisión en todas partes. El diseño inicial recurre entonces a una decisión arriesgada: **priorizar las zonas más pobladas**. La jerarquía identifica con mayor precisión las zonas de alta densidad y deja sin identificar los detalles de las zonas de baja densidad. Dada la vida útil esperada del código (f2), se hace una estimación aproximada de la distribución futura de la población, y las regiones más densas son «premiadas» con *rangos* de código más amplios. En Brasil, por ejemplo, el diseño de la década de 1970 reservó para el Gran São Paulo un rango cien veces mayor que para otras zonas del país; los errores en la estimación del crecimiento penalizaron después a regiones como el estado de Roraima y a ciudades medianas que crecieron más de lo previsto. Como la capacidad de un código es limitada, cuando unos ganan, otros pierden.
 
-<figure class="fig"><img src="img2.png" style="width:62%" alt="Picos de densidad de población en Colombia"/><figcaption>Figura 1. Picos de densidad de población en Colombia: la distribución desigual que el diseño clásico intenta anticipar.</figcaption></figure>
+<img width="540" alt="Population density peaks in Colombia" src="https://github.com/user-attachments/assets/701eb7f3-b3f9-4c3b-a5e9-aa0bba195e02" /><br/>*Figura 1. Picos de densidad de población en Colombia: la distribución desigual que el diseño clásico intenta anticipar.*
 
 Pese a estos problemas, durante las primeras décadas los objetivos de los códigos postales clásicos se cumplieron en los países que los implantaron plenamente. En el camino, mostraron tres **características culturales** que todavía podemos exigir a los futuros códigos postales:
 
@@ -86,7 +83,7 @@ El mecanismo más popular desde aproximadamente 1980 ha sido el ID entero serial
 | *Hash criptográfico* / 959ef6db3501a2bc, ... | no | sí (p. ej., nombre) | int64 o int128 |
 | *Hash geográfico* / 75c25, 75cm2txp6, ... | no | sí (p. ej., latitud y longitud) | cadena de bits |
 
-<p class="caption">Tabla 2. Tipos de identificador y su dependencia de una autoridad central.</p>
+*Tabla 2. Tipos de identificador y su dependencia de una autoridad central.*
 
 La abreviatura controlada, ejemplificada por la norma ISO 3166-2, recuerda que las abreviaturas se adoptan comúnmente, al menos como prefijos, en los códigos postales. El serial jerárquico, una jerarquía de autoincrementos o «contadores de rango», es precisamente el mecanismo del código postal clásico y hereda las pérdidas de capacidad descritas en la Sección 2.1. En el hash geográfico, en cambio, la jerarquía es **nativa**: cada celda hija se obtiene por subdivisión regular de la celda madre, sin reservas ni pérdidas cuando el objetivo es la cobertura territorial completa.
 
@@ -112,7 +109,7 @@ Las cuatro crisis tienen una raíz común. Cada decisión de diseño del modelo 
 | **c4.** Limitar la precisión para reducir costos | El costo de la precisión es nulo cuando el código se calcula. | Precisión **variable**: la longitud del código es proporcional a la resolución. |
 | **c5.** Autoridad central que asigna y vende el código | Crea monopolio, opacidad y exclusión de quienes no reciben servicio. | Código **computable** por cualquiera; la autoridad se limita a validar. |
 
-<p class="caption">Tabla 3. Por qué las decisiones clásicas ya no funcionan.</p>
+*Tabla 3. Por qué las decisiones clásicas ya no funcionan.*
 
 De ello se sigue que los códigos postales clásicos están **agotados**, porque su capacidad no puede albergar una granularidad a nivel de dirección sin un cambio de formato y las extensiones solo posponen el problema, y son **tecnológicamente obsoletos**, porque su arquitectura de rangos y de autoridad central ha sido superada por identificadores jerárquicos computables. Los parches no resuelven ni la crisis de propósito ni la de transparencia, y no ofrecen un camino hacia el direccionamiento universal. Se necesita un nuevo código, y la sección siguiente expone lo que debe satisfacer.
 
@@ -120,7 +117,7 @@ De ello se sigue que los códigos postales clásicos están **agotados**, porque
 
 Los gobiernos de varios países están considerando sustituir o complementar sus códigos clásicos con códigos de grano fino, mientras que otros están implantando el direccionamiento universal por primera vez.
 
-<figure class="fig"><img src="img3.png" style="width:100%" alt="Resolución máxima requerida para un código postal"/><figcaption>Figura 2. Códigos postales de grano fino y la resolución necesaria para entornos urbanos (~3 m) y rurales (~15 m).</figcaption></figure>
+&nbsp; <img width="800" alt="Maximum resolution required for a postal code" src="https://github.com/user-attachments/assets/6a849d74-4981-4817-b8c2-7328f76d59ce" /><br/>&nbsp; *Figura 2. Códigos postales de grano fino y la resolución necesaria para entornos urbanos (~3 m) y rurales (~15 m).*
 
 Se trata de una decisión delicada: el sistema debe mantenerse estable durante décadas, y una elección inadecuada puede tardar mucho en revertirse. Los siete requisitos que siguen deberían orientar la elección. Se apoyan en un principio de diseño: el código debe ser **generado por la grilla, no por un registro**. Un geocódigo basado en una grilla es una función de las coordenadas. Dado un punto, cualquiera que disponga de un algoritmo público obtiene el código; dado el código, se obtiene la celda. El registro de direcciones sigue siendo necesario, pero su papel cambia: ya no *genera* el código, sino que *valida* la asociación entre dirección y celda. Esta inversión responde de una vez a las crisis de la Sección 2: la capacidad ya no depende de reservas; la integridad se vuelve geométrica e independiente de los nombres de calle y de los números de puerta; la asignación de nombres se descentraliza, de modo que un residente de un asentamiento informal puede obtener un código antes de que se dé nombre a la calle; y el código puede calcularse sin conexión, sin consultar a un monopolio, sea público o privado.
 
@@ -144,7 +141,7 @@ El uso multipropósito también puede exigirse computacionalmente. Quizá el req
 
 En una grilla jerárquica, el identificador de la celda madre es prefijo de los de sus hijas, y las celdas madre agregan la información de sus hijas. Es posible entonces: (i) registrar información en las celdas más pequeñas de la jerarquía; (ii) compararla estadísticamente, lo que la igualdad de área permite; (iii) recuperarla resumida en las celdas madre, a la escala deseada; (iv) resumirla en zonas de cobertura expresadas como un [quadtree](https://en.wikipedia.org/wiki/Quadtree) de celdas; y (v) realizar inferencias mediante [álgebra de mapas](https://en.wikipedia.org/wiki/Map_algebra). Como estas operaciones se reducen a comparaciones de prefijos y a operaciones sobre cadenas de bits ordenadas por una curva de relleno del espacio [17], estos sistemas son eficientes tanto en Big Data como en los teléfonos inteligentes.
 
-<figure class="fig"><img src="img4.png" style="width:100%" alt="La grilla como sistema de información"/><figcaption>Figura 3. Las celdas como colecciones de información, y las celdas madre como resumidoras.</figcaption></figure>
+<img width="840" alt="Grid as information system" src="https://github.com/user-attachments/assets/e28cc3b1-7290-4d03-81a7-99f4658fc32a" /><br/>*Figura 3. Las celdas como colecciones de información, y las celdas madre como resumidoras.*
 
 Si el código postal es el propio identificador de la celda, toda dirección queda indexada espacialmente desde su nacimiento, y el prefijo del código se convierte automáticamente en una unidad de agregación estadística. Es esta coincidencia la que permite compartir el costo de implantación entre la logística, el catastro y la ciencia. China ofrece el ejemplo de mayor escala de esta coincidencia: el modelo GeoSOT [29], un *quadtree* sobre latitud y longitud, se convirtió en la base de sus normas nacionales de grilla, y desde 2023 la norma nacional para direcciones de entrega codifica cada lugar de entrega como una celda de la variante BeiDou de esa grilla [30].
 
@@ -168,7 +165,8 @@ No es casualidad que las grillas nacionales aquí mencionadas, INSPIRE, JIS X 
 
 Los pocos geocódigos postales de grano fino ya oficiales o en vías de serlo, como DIGIPIN, GhanaPostGPS y el código panameño, ponen de relieve un punto importante: el geocódigo debe aprovechar la extensión geográfica del país, cuya área es decenas a miles de veces menor que la superficie de la Tierra. Los geocódigos globales como Geohash, OLC, H3 y S2 no necesitan descartarse, pero deberían **adaptarse a la extensión local**, como sugiere el INSPIRE Tile System [19]. La cobertura nacional de Alemania en INSPIRE y la de la India en DIGIPIN, que utiliza su propio rectángulo envolvente [23], son ejemplos de esta adaptación.
 
-<figure class="fig"><img src="img5.png" style="width:44%" alt="Alemania en la grilla INSPIRE"/>&nbsp;&nbsp;<img src="img6.png" style="width:44%" alt="La India en DIGIPIN"/><figcaption>Figura 4. Coberturas nacionales: Alemania en la norma INSPIRE (izquierda) y la India en DIGIPIN (derecha).</figcaption></figure>
+&nbsp; 
+<img width="400" alt="Germany in the INSPIRE grid" src="https://github.com/user-attachments/assets/f1121c26-b722-4c4f-9183-9211ea3decf1" />&nbsp;<img width="400" alt="India in DIGIPIN" src="https://github.com/user-attachments/assets/8ee04133-b63d-4401-958c-4e28f5a95664" /><br/>*Figura 4. Coberturas nacionales: Alemania en la norma INSPIRE (izquierda) y la India en DIGIPIN (derecha).*
 
 > **Nota.** La adaptación a la extensión nacional implica también la elección de la proyección, lo que supone un compromiso. La proyección equivalente oficial de un país minimiza la distorsión sobre su propio territorio y preserva la continuidad con su grilla estadística y su cartografía existentes. Una proyección compartida por varios países, en cambio, sitúa sus grillas en un plano común, de modo que las zonas a ambos lados de una frontera se alinean y las estadísticas transfronterizas pueden compararse directamente. Cualquiera de las dos opciones preserva la interoperabilidad básica: como todo identificador de zona comienza con el identificador del país, las zonas de grillas nacionales distintas nunca colisionan y pueden coexistir en la misma base de datos.
 
@@ -185,7 +183,7 @@ La brevedad (d3) sigue siendo un requisito legítimo: el código postal también
 | Irlanda / Países Bajos | 70 / 42 mil km² | **7 dígitos** | 6 dígitos |
 | Municipio de ~1500 km² | 1500 km² | **6 dígitos** + prefijo | 5 dígitos + prefijo |
 
-<p class="caption">Tabla 4. Dígitos en base 32 necesarios según el dominio y la resolución (estimación de cota inferior, redondeada hacia arriba; las coberturas reales pueden requerir un margen adicional).</p>
+*Tabla 4. Dígitos en base 32 necesarios según el dominio y la resolución (estimación de cota inferior, redondeada hacia arriba; las coberturas reales pueden requerir un margen adicional).*
 
 Incluso en los países más grandes del mundo, un código nacional de ocho caracteres basta para identificar una celda de 4 × 4 m, una longitud igual o menor que la de muchos códigos clásicos que solo identifican una calle o una oficina de correos. En los países pequeños bastan siete caracteres, y con un prefijo municipal mnemotécnico el sufijo se reduce a unos seis. Ningún sistema global logra esto: el ahorro proviene únicamente del dominio restringido. El alfabeto en base 32 debería excluir los caracteres ambiguos (como «a», «i», «l» y «o», excluidos del alfabeto del Geohash [9]) para reducir los errores de transcripción y evitar la formación accidental de palabras.
 
@@ -193,7 +191,7 @@ Incluso en los países más grandes del mundo, un código nacional de ocho carac
 
 El código postal es un bien cultural y debe estar **libre** de regalías. Esto exige algo más que una licencia permisiva: exige que **todo el algoritmo** (codificación, decodificación y cualquier resolución de nombres) se publique y sea reproducible, de modo que nadie necesite la base de datos del operador para conocer un código. Los geocódigos mixtos, que combinan un topónimo con una grilla local, son particularmente propensos al **problema de la caja negra**: si no se publica la correspondencia entre los nombres y los puntos de referencia, el código solo puede resolverse mediante el servicio del proveedor. Es el caso de la versión corta de los Plus Codes, cuyo Name Resolver no es público [26].
 
-<figure class="fig"><img src="img7.png" style="width:52%" alt="Resolución de nombres en la versión corta de los Plus Codes"/><figcaption>Figura 5. Resolución de nombres en la versión corta de los Plus Codes: el paso central es una caja negra.</figcaption></figure>
+&nbsp; <img width="424" alt="Name resolution in the short version of Plus Codes" src="https://github.com/user-attachments/assets/665f6160-4413-49c1-b289-ca052968e8fb" /><br/>*Figura 5. Resolución de nombres en la versión corta de los Plus Codes: el paso central es una caja negra.*
 
 Incluso los sistemas estatales y de uso gratuito pueden incumplir este requisito. El nuevo código postal de Panamá, lanzado en 2026, puede consultarse gratuitamente en un portal oficial [25], pero su especificación no ha sido publicada: la única descripción técnica disponible, una grilla jerárquica de cuatro niveles anclada en 10°N, 83,5°O, con un alfabeto en base 30 y celdas finales de unos 3 m, proviene de la ingeniería inversa del propio código del portal realizada por un desarrollador independiente [27]. Un código que solo puede calcularse de forma fiable mediante el servicio oficial reproduce el problema de la caja negra a escala nacional.
 
@@ -205,9 +203,8 @@ La soberanía, a su vez, exige que el país pueda ajustar los parámetros del si
 
 El DGGS-4N parece una buena solución, con sus geocódigos como sustitutos del *código postal clásico* y su marco como infraestructura de código postal, que responde a la demanda de códigos postales más eficientes y multipropósito, en particular en los países en desarrollo.
 
-# Referencias {.refs}
+# Referencias
 
-<div class="refs">
 
 [1] POSTAL CODE. Wikipedia. <https://en.wikipedia.org/wiki/Postal_code>
 
@@ -270,5 +267,3 @@ El DGGS-4N parece una buena solución, con sus geocódigos como sustitutos del *
 [30] SAMR; SAC. GB/T 41832-2022: Universal delivery address coding rule (en chino). <https://std.samr.gov.cn/gb/search/gbDetailed?id=EB58F4DA9027B2A2E05397BE0A0A7D33>
 
 [31] STATE POST BUREAU OF CHINA. Reply to proposal no. 3654 of the 3rd session of the 14th National People's Congress, 2025 (en chino). <https://www.spb.gov.cn/gjyzj/c200041/202510/745c2008e015403eb27fd9726f6bea07.shtml>
-
-</div>
