@@ -1,4 +1,4 @@
-&nbsp; *Why DGGS-4N recommends square zones with areas in powers of two square metres (Option 2), and keeps the rhombic IVEA-aligned zones (Option 1) only as a compatibility path with global DGGRSs*
+&nbsp; *Why Option 2 of DGGS-4N recommends square zones with integer areas, in exact powers of two square metres, while Option 1 keeps the rhombic zones aligned with the IVEA faces only as a compatibility path with global DGGRSs.*
 
 ## Summary
 
