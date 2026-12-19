@@ -4,6 +4,8 @@
 
 ## Resumo
 
+&nbsp; <img width="800" alt="fig_options_pt" src="https://github.com/user-attachments/assets/528a59f6-6255-43ca-8cdf-8157506bf13a" /><br/><!--&nbsp; *Figura&nbsp;1. As duas opções de cobertura nacional do DGGS-4N sobre o mesmo plano IVEA: zonas rômbicas alinhadas às faces porém com  área fracionária (Opção&nbsp;1) e zonas quadradas de área inteira (Opção&nbsp;2).* -->
+
 A escolha entre as duas opções é decidida pelas aplicações que uma grade nacional deve atender, e quase todas elas já trabalham com células quadradas em metros.
 
 | Aplicação | O que já usa | Por que a Opção 2 a atende e a Opção 1 não |
