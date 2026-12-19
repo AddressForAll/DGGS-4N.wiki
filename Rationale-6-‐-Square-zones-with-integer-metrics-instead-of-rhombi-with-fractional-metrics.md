@@ -2,6 +2,8 @@
 
 ## Summary
 
+&nbsp; <img width="800" alt="fig_options_en" src="https://github.com/user-attachments/assets/2fc827f9-bcba-47a2-880a-a7cfab7e046e" /><!-- <br/>&nbsp; *Figura&nbsp;1. As duas opções de cobertura nacional do DGGS-4N sobre o mesmo plano IVEA: zonas rômbicas alinhadas às faces porém com  área fracionária (Opção&nbsp;1) e zonas quadradas de área inteira (Opção&nbsp;2).* -->
+
 The choice between the two options is decided by the applications that a national grid must serve, and almost all of them already work on square cells in metres.
 
 | Application | What it already uses | Why Option 2 serves it and Option 1 does not |
